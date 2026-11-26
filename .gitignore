@@ -1,0 +1,25 @@
+
+# Visual Studio
+.vs/
+**/.vs/
+
+# .NET build files
+bin/
+obj/
+
+# Angular
+node_modules/
+dist/
+.angular/
+
+# User-specific files
+*.user
+*.suo
+
+# Logs
+*.log
+
+# Environment files and secrets
+.env
+.env.*
+!.env.example
