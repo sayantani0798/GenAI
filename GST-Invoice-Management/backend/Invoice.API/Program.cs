@@ -16,13 +16,19 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
         builder.Configuration.GetConnectionString(
             "DefaultConnection")));
 
-// Repository registration
+// Customer repository and service
 builder.Services.AddScoped<ICustomerRepository,
     CustomerRepository>();
 
-// Service registration
 builder.Services.AddScoped<ICustomerService,
     CustomerService>();
+
+// Product repository and service
+builder.Services.AddScoped<IProductRepository,
+    ProductRepository>();
+
+builder.Services.AddScoped<IProductService,
+    ProductService>();
 
 var app = builder.Build();
 
