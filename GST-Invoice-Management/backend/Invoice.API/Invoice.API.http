@@ -1,0 +1,11 @@
+@Invoice.API_HostAddress = http://localhost:5065
+
+GET {{Invoice.API_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{Invoice.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
