@@ -1,9 +1,11 @@
-using Invoice.API.DTOs;
+﻿using Invoice.API.DTOs;
 using Invoice.API.Interfaces;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 
 namespace Invoice.API.Controllers
 {
+    [Authorize]
     [Route("api/[controller]")]
     [ApiController]
     public class ProductsController : ControllerBase
@@ -44,8 +46,7 @@ namespace Invoice.API.Controllers
         }
 
         [HttpPut("{id}")]
-        public async Task<IActionResult> Update(
-            int id, ProductDto dto)
+        public async Task<IActionResult> Update(int id, ProductDto dto)
         {
             var result = await _service.UpdateAsync(id, dto);
 
@@ -55,6 +56,7 @@ namespace Invoice.API.Controllers
             return NoContent();
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpDelete("{id}")]
         public async Task<IActionResult> Delete(int id)
         {

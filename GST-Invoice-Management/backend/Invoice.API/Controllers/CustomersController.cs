@@ -1,9 +1,11 @@
 using Invoice.API.DTOs;
 using Invoice.API.Interfaces;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 
 namespace Invoice.API.Controllers
 {
+    [Authorize]
     [Route("api/[controller]")]
     [ApiController]
     public class CustomersController : ControllerBase
@@ -55,13 +57,14 @@ namespace Invoice.API.Controllers
             return NoContent();
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpDelete("{id}")]
         public async Task<IActionResult> Delete(int id)
         {
             var result = await _service.DeleteAsync(id);
 
             if (!result)
-                return NotFound("Customer not found.");
+                return NotFound();
 
             return NoContent();
         }

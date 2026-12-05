@@ -12,7 +12,10 @@ namespace Invoice.API.Data
         }
 
         public DbSet<Customer> Customers => Set<Customer>();
+
         public DbSet<Product> Products => Set<Product>();
+
+        public DbSet<User> Users => Set<User>();
 
         protected override void OnModelCreating(
             ModelBuilder modelBuilder)
@@ -26,6 +29,10 @@ namespace Invoice.API.Data
             modelBuilder.Entity<Product>()
                 .Property(p => p.GSTPercentage)
                 .HasPrecision(5, 2);
+
+            modelBuilder.Entity<User>()
+                .HasIndex(u => u.Email)
+                .IsUnique();
         }
     }
 }
