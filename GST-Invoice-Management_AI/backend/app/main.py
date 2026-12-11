@@ -1,11 +1,16 @@
 ﻿from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from app.routers.health import router as health_router
+from app.routers.auth import router as auth_router
+
+
 app = FastAPI(
     title="GST Invoice Management AI",
     description="AI-powered GST Invoice Management System",
     version="1.0.0"
 )
+
 
 app.add_middleware(
     CORSMiddleware,
@@ -16,8 +21,14 @@ app.add_middleware(
 )
 
 
+# Register routers
+app.include_router(health_router)
+app.include_router(auth_router)
+
+
 @app.get("/")
 def root():
+
     return {
         "project": "GST-Invoice-Management_AI",
         "backend": "Python",
@@ -28,6 +39,7 @@ def root():
 
 @app.get("/api/health")
 def health_check():
+
     return {
         "status": "Healthy"
     }
