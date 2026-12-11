@@ -1,0 +1,16 @@
+{
+  "ExpandedNodes": [
+    "",
+    "\\GST-Invoice-Management",
+    "\\GST-Invoice-Management\\backend",
+    "\\GST-Invoice-Management\\backend\\Invoice.API",
+    "\\GST-Invoice-Management\\backend\\Invoice.API\\Controllers",
+    "\\GST-Invoice-Management\\backend\\Invoice.API\\DTOs",
+    "\\GST-Invoice-Management\\backend\\Invoice.API\\Interfaces",
+    "\\GST-Invoice-Management\\backend\\Invoice.API\\Models",
+    "\\GST-Invoice-Management\\docs",
+    "\\GST-Invoice-Management\\frontend"
+  ],
+  "SelectedNode": "\\GST-Invoice-Management",
+  "PreviewInSolutionExplorer": false
+}

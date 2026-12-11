@@ -1,0 +1,334 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\SayantaniMondal\\source\\repos\\sayantani0798\\GenAI\\GST-Invoice-Management\\backend\\Invoice.API\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{45052BCF-CF2D-C827-C863-031A15225DAF}|Invoice.API.csproj|c:\\users\\sayantanimondal\\source\\repos\\sayantani0798\\genai\\gst-invoice-management\\backend\\invoice.api\\services\\productservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{45052BCF-CF2D-C827-C863-031A15225DAF}|Invoice.API.csproj|solutionrelative:services\\productservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{45052BCF-CF2D-C827-C863-031A15225DAF}|Invoice.API.csproj|c:\\users\\sayantanimondal\\source\\repos\\sayantani0798\\genai\\gst-invoice-management\\backend\\invoice.api\\services\\customerservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{45052BCF-CF2D-C827-C863-031A15225DAF}|Invoice.API.csproj|solutionrelative:services\\customerservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{45052BCF-CF2D-C827-C863-031A15225DAF}|Invoice.API.csproj|c:\\users\\sayantanimondal\\source\\repos\\sayantani0798\\genai\\gst-invoice-management\\backend\\invoice.api\\interfaces\\icustomerrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{45052BCF-CF2D-C827-C863-031A15225DAF}|Invoice.API.csproj|solutionrelative:interfaces\\icustomerrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{45052BCF-CF2D-C827-C863-031A15225DAF}|Invoice.API.csproj|c:\\users\\sayantanimondal\\source\\repos\\sayantani0798\\genai\\gst-invoice-management\\backend\\invoice.api\\models\\product.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{45052BCF-CF2D-C827-C863-031A15225DAF}|Invoice.API.csproj|solutionrelative:models\\product.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{45052BCF-CF2D-C827-C863-031A15225DAF}|Invoice.API.csproj|c:\\users\\sayantanimondal\\source\\repos\\sayantani0798\\genai\\gst-invoice-management\\backend\\invoice.api\\models\\customer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{45052BCF-CF2D-C827-C863-031A15225DAF}|Invoice.API.csproj|solutionrelative:models\\customer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{45052BCF-CF2D-C827-C863-031A15225DAF}|Invoice.API.csproj|c:\\users\\sayantanimondal\\source\\repos\\sayantani0798\\genai\\gst-invoice-management\\backend\\invoice.api\\dtos\\productdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{45052BCF-CF2D-C827-C863-031A15225DAF}|Invoice.API.csproj|solutionrelative:dtos\\productdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{45052BCF-CF2D-C827-C863-031A15225DAF}|Invoice.API.csproj|c:\\users\\sayantanimondal\\source\\repos\\sayantani0798\\genai\\gst-invoice-management\\backend\\invoice.api\\dtos\\customerdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{45052BCF-CF2D-C827-C863-031A15225DAF}|Invoice.API.csproj|solutionrelative:dtos\\customerdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{45052BCF-CF2D-C827-C863-031A15225DAF}|Invoice.API.csproj|c:\\users\\sayantanimondal\\source\\repos\\sayantani0798\\genai\\gst-invoice-management\\backend\\invoice.api\\controllers\\productscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{45052BCF-CF2D-C827-C863-031A15225DAF}|Invoice.API.csproj|solutionrelative:controllers\\productscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{45052BCF-CF2D-C827-C863-031A15225DAF}|Invoice.API.csproj|c:\\users\\sayantanimondal\\source\\repos\\sayantani0798\\genai\\gst-invoice-management\\backend\\invoice.api\\controllers\\customerscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{45052BCF-CF2D-C827-C863-031A15225DAF}|Invoice.API.csproj|solutionrelative:controllers\\customerscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{45052BCF-CF2D-C827-C863-031A15225DAF}|Invoice.API.csproj|c:\\users\\sayantanimondal\\source\\repos\\sayantani0798\\genai\\gst-invoice-management\\backend\\invoice.api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{45052BCF-CF2D-C827-C863-031A15225DAF}|Invoice.API.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{45052BCF-CF2D-C827-C863-031A15225DAF}|Invoice.API.csproj|c:\\users\\sayantanimondal\\source\\repos\\sayantani0798\\genai\\gst-invoice-management\\backend\\invoice.api\\interfaces\\iproductservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{45052BCF-CF2D-C827-C863-031A15225DAF}|Invoice.API.csproj|solutionrelative:interfaces\\iproductservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{45052BCF-CF2D-C827-C863-031A15225DAF}|Invoice.API.csproj|c:\\users\\sayantanimondal\\source\\repos\\sayantani0798\\genai\\gst-invoice-management\\backend\\invoice.api\\repositories\\productrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{45052BCF-CF2D-C827-C863-031A15225DAF}|Invoice.API.csproj|solutionrelative:repositories\\productrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{45052BCF-CF2D-C827-C863-031A15225DAF}|Invoice.API.csproj|c:\\users\\sayantanimondal\\source\\repos\\sayantani0798\\genai\\gst-invoice-management\\backend\\invoice.api\\interfaces\\iproductrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{45052BCF-CF2D-C827-C863-031A15225DAF}|Invoice.API.csproj|solutionrelative:interfaces\\iproductrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{45052BCF-CF2D-C827-C863-031A15225DAF}|Invoice.API.csproj|c:\\users\\sayantanimondal\\source\\repos\\sayantani0798\\genai\\gst-invoice-management\\backend\\invoice.api\\interfaces\\icustomerservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{45052BCF-CF2D-C827-C863-031A15225DAF}|Invoice.API.csproj|solutionrelative:interfaces\\icustomerservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{45052BCF-CF2D-C827-C863-031A15225DAF}|Invoice.API.csproj|c:\\users\\sayantanimondal\\source\\repos\\sayantani0798\\genai\\gst-invoice-management\\backend\\invoice.api\\repositories\\customerrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{45052BCF-CF2D-C827-C863-031A15225DAF}|Invoice.API.csproj|solutionrelative:repositories\\customerrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{45052BCF-CF2D-C827-C863-031A15225DAF}|Invoice.API.csproj|c:\\users\\sayantanimondal\\source\\repos\\sayantani0798\\genai\\gst-invoice-management\\backend\\invoice.api\\data\\data\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{45052BCF-CF2D-C827-C863-031A15225DAF}|Invoice.API.csproj|solutionrelative:data\\data\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{45052BCF-CF2D-C827-C863-031A15225DAF}|Invoice.API.csproj|c:\\users\\sayantanimondal\\source\\repos\\sayantani0798\\genai\\gst-invoice-management\\backend\\invoice.api\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{45052BCF-CF2D-C827-C863-031A15225DAF}|Invoice.API.csproj|solutionrelative:appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "ProductService.cs",
+              "DocumentMoniker": "C:\\Users\\SayantaniMondal\\source\\repos\\sayantani0798\\GenAI\\GST-Invoice-Management\\backend\\Invoice.API\\Services\\ProductService.cs",
+              "RelativeDocumentMoniker": "Services\\ProductService.cs",
+              "ToolTip": "C:\\Users\\SayantaniMondal\\source\\repos\\sayantani0798\\GenAI\\GST-Invoice-Management\\backend\\Invoice.API\\Services\\ProductService.cs",
+              "RelativeToolTip": "Services\\ProductService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAFEAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-30T14:27:10.333Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "CustomerService.cs",
+              "DocumentMoniker": "C:\\Users\\SayantaniMondal\\source\\repos\\sayantani0798\\GenAI\\GST-Invoice-Management\\backend\\Invoice.API\\Services\\CustomerService.cs",
+              "RelativeDocumentMoniker": "Services\\CustomerService.cs",
+              "ToolTip": "C:\\Users\\SayantaniMondal\\source\\repos\\sayantani0798\\GenAI\\GST-Invoice-Management\\backend\\Invoice.API\\Services\\CustomerService.cs",
+              "RelativeToolTip": "Services\\CustomerService.cs",
+              "ViewState": "AgIAAD0AAAAAAAAAAAAkwFAAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-30T14:27:01.561Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Product.cs",
+              "DocumentMoniker": "C:\\Users\\SayantaniMondal\\source\\repos\\sayantani0798\\GenAI\\GST-Invoice-Management\\backend\\Invoice.API\\Models\\Product.cs",
+              "RelativeDocumentMoniker": "Models\\Product.cs",
+              "ToolTip": "C:\\Users\\SayantaniMondal\\source\\repos\\sayantani0798\\GenAI\\GST-Invoice-Management\\backend\\Invoice.API\\Models\\Product.cs",
+              "RelativeToolTip": "Models\\Product.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-30T14:22:28.367Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Customer.cs",
+              "DocumentMoniker": "C:\\Users\\SayantaniMondal\\source\\repos\\sayantani0798\\GenAI\\GST-Invoice-Management\\backend\\Invoice.API\\Models\\Customer.cs",
+              "RelativeDocumentMoniker": "Models\\Customer.cs",
+              "ToolTip": "C:\\Users\\SayantaniMondal\\source\\repos\\sayantani0798\\GenAI\\GST-Invoice-Management\\backend\\Invoice.API\\Models\\Customer.cs",
+              "RelativeToolTip": "Models\\Customer.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-30T14:22:21.25Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "ProductDto.cs",
+              "DocumentMoniker": "C:\\Users\\SayantaniMondal\\source\\repos\\sayantani0798\\GenAI\\GST-Invoice-Management\\backend\\Invoice.API\\DTOs\\ProductDto.cs",
+              "RelativeDocumentMoniker": "DTOs\\ProductDto.cs",
+              "ToolTip": "C:\\Users\\SayantaniMondal\\source\\repos\\sayantani0798\\GenAI\\GST-Invoice-Management\\backend\\Invoice.API\\DTOs\\ProductDto.cs",
+              "RelativeToolTip": "DTOs\\ProductDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-30T14:18:44.098Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "CustomerDto.cs",
+              "DocumentMoniker": "C:\\Users\\SayantaniMondal\\source\\repos\\sayantani0798\\GenAI\\GST-Invoice-Management\\backend\\Invoice.API\\DTOs\\CustomerDto.cs",
+              "RelativeDocumentMoniker": "DTOs\\CustomerDto.cs",
+              "ToolTip": "C:\\Users\\SayantaniMondal\\source\\repos\\sayantani0798\\GenAI\\GST-Invoice-Management\\backend\\Invoice.API\\DTOs\\CustomerDto.cs",
+              "RelativeToolTip": "DTOs\\CustomerDto.cs",
+              "ViewState": "AgIAAAUAAAAAAAAAAAAkwBgAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-30T14:18:35.966Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "ICustomerRepository.cs",
+              "DocumentMoniker": "C:\\Users\\SayantaniMondal\\source\\repos\\sayantani0798\\GenAI\\GST-Invoice-Management\\backend\\Invoice.API\\Interfaces\\ICustomerRepository.cs",
+              "RelativeDocumentMoniker": "Interfaces\\ICustomerRepository.cs",
+              "ToolTip": "C:\\Users\\SayantaniMondal\\source\\repos\\sayantani0798\\GenAI\\GST-Invoice-Management\\backend\\Invoice.API\\Interfaces\\ICustomerRepository.cs",
+              "RelativeToolTip": "Interfaces\\ICustomerRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-30T13:19:43.545Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "ProductsController.cs",
+              "DocumentMoniker": "C:\\Users\\SayantaniMondal\\source\\repos\\sayantani0798\\GenAI\\GST-Invoice-Management\\backend\\Invoice.API\\Controllers\\ProductsController.cs",
+              "RelativeDocumentMoniker": "Controllers\\ProductsController.cs",
+              "ToolTip": "C:\\Users\\SayantaniMondal\\source\\repos\\sayantani0798\\GenAI\\GST-Invoice-Management\\backend\\Invoice.API\\Controllers\\ProductsController.cs",
+              "RelativeToolTip": "Controllers\\ProductsController.cs",
+              "ViewState": "AgIAADEAAAAAAAAAAAAkwEQAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-30T13:58:57.916Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "CustomersController.cs",
+              "DocumentMoniker": "C:\\Users\\SayantaniMondal\\source\\repos\\sayantani0798\\GenAI\\GST-Invoice-Management\\backend\\Invoice.API\\Controllers\\CustomersController.cs",
+              "RelativeDocumentMoniker": "Controllers\\CustomersController.cs",
+              "ToolTip": "C:\\Users\\SayantaniMondal\\source\\repos\\sayantani0798\\GenAI\\GST-Invoice-Management\\backend\\Invoice.API\\Controllers\\CustomersController.cs",
+              "RelativeToolTip": "Controllers\\CustomersController.cs",
+              "ViewState": "AgIAADEAAAAAAAAAAAAkwEQAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-30T13:20:59.54Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\SayantaniMondal\\source\\repos\\sayantani0798\\GenAI\\GST-Invoice-Management\\backend\\Invoice.API\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "C:\\Users\\SayantaniMondal\\source\\repos\\sayantani0798\\GenAI\\GST-Invoice-Management\\backend\\Invoice.API\\Program.cs",
+              "RelativeToolTip": "Program.cs",
+              "ViewState": "AgIAABoAAAAAAAAAAAAmwC0AAAAKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-30T12:33:37.713Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "IProductService.cs",
+              "DocumentMoniker": "C:\\Users\\SayantaniMondal\\source\\repos\\sayantani0798\\GenAI\\GST-Invoice-Management\\backend\\Invoice.API\\Interfaces\\IProductService.cs",
+              "RelativeDocumentMoniker": "Interfaces\\IProductService.cs",
+              "ToolTip": "C:\\Users\\SayantaniMondal\\source\\repos\\sayantani0798\\GenAI\\GST-Invoice-Management\\backend\\Invoice.API\\Interfaces\\IProductService.cs",
+              "RelativeToolTip": "Interfaces\\IProductService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-30T13:58:16.811Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "ProductRepository.cs",
+              "DocumentMoniker": "C:\\Users\\SayantaniMondal\\source\\repos\\sayantani0798\\GenAI\\GST-Invoice-Management\\backend\\Invoice.API\\Repositories\\ProductRepository.cs",
+              "RelativeDocumentMoniker": "Repositories\\ProductRepository.cs",
+              "ToolTip": "C:\\Users\\SayantaniMondal\\source\\repos\\sayantani0798\\GenAI\\GST-Invoice-Management\\backend\\Invoice.API\\Repositories\\ProductRepository.cs",
+              "RelativeToolTip": "Repositories\\ProductRepository.cs",
+              "ViewState": "AgIAACgAAAAAAAAAAAAkwDsAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-30T13:57:14.644Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "IProductRepository.cs",
+              "DocumentMoniker": "C:\\Users\\SayantaniMondal\\source\\repos\\sayantani0798\\GenAI\\GST-Invoice-Management\\backend\\Invoice.API\\Interfaces\\IProductRepository.cs",
+              "RelativeDocumentMoniker": "Interfaces\\IProductRepository.cs",
+              "ToolTip": "C:\\Users\\SayantaniMondal\\source\\repos\\sayantani0798\\GenAI\\GST-Invoice-Management\\backend\\Invoice.API\\Interfaces\\IProductRepository.cs",
+              "RelativeToolTip": "Interfaces\\IProductRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-30T13:56:56.834Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "ICustomerService.cs",
+              "DocumentMoniker": "C:\\Users\\SayantaniMondal\\source\\repos\\sayantani0798\\GenAI\\GST-Invoice-Management\\backend\\Invoice.API\\Interfaces\\ICustomerService.cs",
+              "RelativeDocumentMoniker": "Interfaces\\ICustomerService.cs",
+              "ToolTip": "C:\\Users\\SayantaniMondal\\source\\repos\\sayantani0798\\GenAI\\GST-Invoice-Management\\backend\\Invoice.API\\Interfaces\\ICustomerService.cs",
+              "RelativeToolTip": "Interfaces\\ICustomerService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-30T13:20:25.691Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "CustomerRepository.cs",
+              "DocumentMoniker": "C:\\Users\\SayantaniMondal\\source\\repos\\sayantani0798\\GenAI\\GST-Invoice-Management\\backend\\Invoice.API\\Repositories\\CustomerRepository.cs",
+              "RelativeDocumentMoniker": "Repositories\\CustomerRepository.cs",
+              "ToolTip": "C:\\Users\\SayantaniMondal\\source\\repos\\sayantani0798\\GenAI\\GST-Invoice-Management\\backend\\Invoice.API\\Repositories\\CustomerRepository.cs",
+              "RelativeToolTip": "Repositories\\CustomerRepository.cs",
+              "ViewState": "AgIAACQAAAAAAAAAAAA5wDcAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-30T13:20:03.054Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\SayantaniMondal\\source\\repos\\sayantani0798\\GenAI\\GST-Invoice-Management\\backend\\Invoice.API\\appsettings.json",
+              "RelativeDocumentMoniker": "appsettings.json",
+              "ToolTip": "C:\\Users\\SayantaniMondal\\source\\repos\\sayantani0798\\GenAI\\GST-Invoice-Management\\backend\\Invoice.API\\appsettings.json",
+              "RelativeToolTip": "appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-11-30T13:14:38.457Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:130:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "ApplicationDbContext.cs",
+              "DocumentMoniker": "C:\\Users\\SayantaniMondal\\source\\repos\\sayantani0798\\GenAI\\GST-Invoice-Management\\backend\\Invoice.API\\Data\\Data\\ApplicationDbContext.cs",
+              "RelativeDocumentMoniker": "Data\\Data\\ApplicationDbContext.cs",
+              "ToolTip": "C:\\Users\\SayantaniMondal\\source\\repos\\sayantani0798\\GenAI\\GST-Invoice-Management\\backend\\Invoice.API\\Data\\Data\\ApplicationDbContext.cs",
+              "RelativeToolTip": "Data\\Data\\ApplicationDbContext.cs",
+              "ViewState": "AgIAAAsAAAAAAAAAAAAkwB4AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-30T12:32:40.772Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
