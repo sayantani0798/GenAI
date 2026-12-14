@@ -73,11 +73,18 @@ class ProductService:
 
         product = self.get_by_id(product_id)
 
+        data = request.model_dump()
+
+        # Keep the current stock when the client omits it,
+        # instead of resetting it to the schema default of 0.
+        if "stock_quantity" not in request.model_fields_set:
+            data.pop("stock_quantity")
+
         try:
 
             self.repository.update(
                 product,
-                request.model_dump()
+                data
             )
 
             self.db.commit()

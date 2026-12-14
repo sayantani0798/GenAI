@@ -1,0 +1,45 @@
+main {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 16px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 360px;
+  padding: 28px;
+}
+
+h1 {
+  margin: 0 0 16px;
+  font-size: 20px;
+}
+
+p {
+  margin: 0 0 12px;
+}
+
+label {
+  margin-bottom: 4px;
+  font-weight: 500;
+}
+
+input {
+  margin-bottom: 16px;
+  padding: 9px 10px;
+  border: 1px solid var(--axis);
+  border-radius: 6px;
+  background: var(--surface);
+}
+
+.error {
+  padding-left: 10px;
+  border-left: 3px solid var(--critical);
+}
+
+.error:empty {
+  display: none;
+}

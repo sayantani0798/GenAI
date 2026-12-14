@@ -1,0 +1,45 @@
+@if (isEmpty()) {
+  <p class="empty muted">No invoices in this year.</p>
+} @else {
+  <div class="chart">
+    <div class="plot">
+      @for (tick of ticks(); track tick) {
+        <div class="grid" [class.base]="tick === 0" [style.bottom.%]="percent(tick)">
+          <span class="muted">{{ tick | inr: 'compact' }}</span>
+        </div>
+      }
+
+      <div class="columns">
+        @for (month of months(); track month.month) {
+          <div
+            class="slot"
+            role="img"
+            tabindex="0"
+            [attr.aria-label]="describe(month)"
+            (pointerenter)="active.set(month.month)"
+            (pointerleave)="active.set(null)"
+            (focus)="active.set(month.month)"
+            (blur)="active.set(null)"
+          >
+            <div class="bar" [style.height.%]="percent(month.total_sales)"></div>
+
+            @if (active() === month.month) {
+              <div class="tooltip" [class.start]="month.month <= 3" [class.end]="month.month >= 10">
+                <strong>{{ month.total_sales | inr }}</strong>
+                <span class="muted">{{ month.month_name }} {{ month.year }}</span>
+                <span class="muted">GST {{ month.total_gst | inr }}</span>
+                <span class="muted">Invoices {{ month.total_invoices }}</span>
+              </div>
+            }
+          </div>
+        }
+      </div>
+    </div>
+
+    <div class="labels muted" aria-hidden="true">
+      @for (month of months(); track month.month) {
+        <span>{{ month.month_name }}</span>
+      }
+    </div>
+  </div>
+}

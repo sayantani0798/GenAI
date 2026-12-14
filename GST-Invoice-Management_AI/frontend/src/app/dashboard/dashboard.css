@@ -1,0 +1,136 @@
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 12px 24px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.account,
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.title,
+.card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 24px;
+}
+
+h2 {
+  margin: 0 0 16px;
+  font-size: 16px;
+}
+
+.card-head h2 {
+  margin: 0;
+}
+
+select {
+  margin-left: 6px;
+  padding: 7px 8px;
+  border: 1px solid var(--axis);
+  border-radius: 6px;
+  background: var(--surface);
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.tile {
+  display: grid;
+  gap: 4px;
+  padding: 16px;
+}
+
+.tile strong {
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+.stale {
+  opacity: 0.6;
+}
+
+.note {
+  margin: 16px 0 0;
+  font-size: 12px;
+}
+
+.scroll {
+  overflow-x: auto;
+}
+
+.stock {
+  max-height: 320px;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.total > * {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.status {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: var(--serious);
+}
+
+.status[data-status='Paid'] {
+  background: var(--good);
+}
+
+.status[data-status='Partially Paid'] {
+  background: var(--warning);
+}
+
+@media (max-width: 800px) {
+  .cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  main {
+    padding: 16px;
+  }
+}

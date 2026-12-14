@@ -161,8 +161,9 @@ class DashboardRepository:
 
                 total_quantity.label("total_quantity"),
 
+                # GST-inclusive, like every other total_sales.
                 func.sum(
-                    InvoiceItem.taxable_amount
+                    InvoiceItem.line_total
                 ).label("total_sales")
 
             )

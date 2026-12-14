@@ -1,0 +1,255 @@
+<header>
+  <strong>GST Invoice Management</strong>
+  <div class="account">
+    @if (user(); as user) {
+      <span class="muted">{{ user.full_name }} ({{ user.role }})</span>
+    }
+    <button class="btn" type="button" (click)="logout()">Sign out</button>
+  </div>
+</header>
+
+<ng-template #placeholder let-state>
+  <p class="muted" role="status">
+    {{ state.failed ? 'Could not load this data. Use Refresh to try again.' : 'Loading…' }}
+  </p>
+</ng-template>
+
+<main>
+  <div class="title">
+    <h1>Dashboard</h1>
+    <button class="btn" type="button" (click)="refresh()">Refresh</button>
+  </div>
+
+  <section class="tiles" aria-label="Summary" [class.stale]="summary().loading">
+    @if (summary().data; as data) {
+      <div class="card tile">
+        <span class="muted">Total sales (incl. GST)</span>
+        <strong [title]="data.total_sales | inr">{{ data.total_sales | inr: 'compact' }}</strong>
+      </div>
+      <div class="card tile">
+        <span class="muted">GST charged</span>
+        <strong [title]="data.total_gst | inr">{{ data.total_gst | inr: 'compact' }}</strong>
+      </div>
+      <div class="card tile">
+        <span class="muted">Invoices</span>
+        <strong>{{ data.total_invoices | number }}</strong>
+      </div>
+      <div class="card tile">
+        <span class="muted">Customers</span>
+        <strong>{{ data.total_customers | number }}</strong>
+      </div>
+      <div class="card tile">
+        <span class="muted">Products</span>
+        <strong>{{ data.total_products | number }}</strong>
+      </div>
+      <div class="card tile">
+        <span class="muted">Low stock (10 or fewer)</span>
+        <strong>{{ data.low_stock_products | number }}</strong>
+      </div>
+    } @else {
+      <div class="card wide">
+        <ng-container *ngTemplateOutlet="placeholder; context: { $implicit: summary() }" />
+      </div>
+    }
+  </section>
+
+  <div class="cards">
+    <section class="card wide">
+      <div class="card-head">
+        <h2>Monthly sales (incl. GST)</h2>
+        <div class="controls">
+          <label>
+            Year
+            <select #yearSelect (change)="selectYear(yearSelect.value)">
+              @for (option of years; track option) {
+                <option [value]="option" [selected]="option === year()">{{ option }}</option>
+              }
+            </select>
+          </label>
+          <button class="btn" type="button" (click)="monthlyAsTable.set(!monthlyAsTable())">
+            {{ monthlyAsTable() ? 'Show chart' : 'Show table' }}
+          </button>
+        </div>
+      </div>
+
+      <div [class.stale]="monthly().loading">
+        @if (monthly().data; as months) {
+          @if (monthlyAsTable()) {
+            <div class="scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Month</th>
+                    <th scope="col" class="num">Invoices</th>
+                    <th scope="col" class="num">GST</th>
+                    <th scope="col" class="num">Sales</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (month of months; track month.month) {
+                    <tr>
+                      <td>{{ month.month_name }} {{ month.year }}</td>
+                      <td class="num">{{ month.total_invoices | number }}</td>
+                      <td class="num">{{ month.total_gst | inr }}</td>
+                      <td class="num">{{ month.total_sales | inr }}</td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          } @else {
+            <app-monthly-chart [months]="months" />
+          }
+        } @else {
+          <ng-container *ngTemplateOutlet="placeholder; context: { $implicit: monthly() }" />
+        }
+      </div>
+    </section>
+
+    <section class="card" [class.stale]="payments().loading">
+      <h2>Payment status</h2>
+      @if (payments().data) {
+        <app-bar-list [rows]="paymentRows()" />
+        <p class="note muted">
+          Amounts are full invoice values. Part-payments received are not recorded yet.
+        </p>
+      } @else {
+        <ng-container *ngTemplateOutlet="placeholder; context: { $implicit: payments() }" />
+      }
+    </section>
+
+    <section class="card" [class.stale]="gst().loading">
+      <h2>GST summary</h2>
+      @if (gst().data; as data) {
+        <table>
+          <tbody>
+            <tr>
+              <th scope="row">Taxable amount</th>
+              <td class="num">{{ data.taxable_amount | inr }}</td>
+            </tr>
+            <tr>
+              <th scope="row">CGST</th>
+              <td class="num">{{ data.cgst_amount | inr }}</td>
+            </tr>
+            <tr>
+              <th scope="row">SGST</th>
+              <td class="num">{{ data.sgst_amount | inr }}</td>
+            </tr>
+            <tr>
+              <th scope="row">IGST</th>
+              <td class="num">{{ data.igst_amount | inr }}</td>
+            </tr>
+            <tr>
+              <th scope="row">Total GST</th>
+              <td class="num">{{ data.total_gst | inr }}</td>
+            </tr>
+            <tr class="total">
+              <th scope="row">Grand total</th>
+              <td class="num">{{ data.grand_total | inr }}</td>
+            </tr>
+          </tbody>
+        </table>
+      } @else {
+        <ng-container *ngTemplateOutlet="placeholder; context: { $implicit: gst() }" />
+      }
+    </section>
+
+    <section class="card" [class.stale]="products().loading">
+      <h2>Top products by quantity</h2>
+      @if (products().data) {
+        @if (productRows().length) {
+          <app-bar-list [rows]="productRows()" />
+        } @else {
+          <p class="muted">No products sold yet.</p>
+        }
+      } @else {
+        <ng-container *ngTemplateOutlet="placeholder; context: { $implicit: products() }" />
+      }
+    </section>
+
+    <section class="card" [class.stale]="customers().loading">
+      <h2>Top customers by sales (incl. GST)</h2>
+      @if (customers().data) {
+        @if (customerRows().length) {
+          <app-bar-list [rows]="customerRows()" />
+        } @else {
+          <p class="muted">No invoices yet.</p>
+        }
+      } @else {
+        <ng-container *ngTemplateOutlet="placeholder; context: { $implicit: customers() }" />
+      }
+    </section>
+
+    <section class="card wide" [class.stale]="invoices().loading">
+      <h2>Recent invoices</h2>
+      @if (invoices().data; as rows) {
+        @if (rows.length) {
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Invoice</th>
+                  <th scope="col">Customer</th>
+                  <th scope="col">Date (UTC)</th>
+                  <th scope="col">Payment</th>
+                  <th scope="col" class="num">Total</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (row of rows; track row.invoice_id) {
+                  <tr>
+                    <td class="nowrap">{{ row.invoice_number }}</td>
+                    <td>{{ row.customer_name }}</td>
+                    <!-- The API sends UTC without a suffix; shown in UTC to match the PDF. -->
+                    <td class="nowrap">
+                      {{ row.invoice_date + 'Z' | date: 'dd MMM yyyy' : 'UTC' }}
+                    </td>
+                    <td class="nowrap">
+                      <span class="status" [attr.data-status]="row.payment_status"></span>
+                      {{ row.payment_status }}
+                    </td>
+                    <td class="num">{{ row.grand_total | inr }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        } @else {
+          <p class="muted">No invoices yet.</p>
+        }
+      } @else {
+        <ng-container *ngTemplateOutlet="placeholder; context: { $implicit: invoices() }" />
+      }
+    </section>
+
+    <section class="card wide" [class.stale]="lowStock().loading">
+      <h2>Low stock (10 or fewer)</h2>
+      @if (lowStock().data; as rows) {
+        @if (rows.length) {
+          <div class="scroll stock">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Product</th>
+                  <th scope="col" class="num">In stock</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (row of rows; track row.product_id) {
+                  <tr>
+                    <td>{{ row.product_name }}</td>
+                    <td class="num">{{ row.stock_quantity || 'Out of stock' }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        } @else {
+          <p class="muted">No products are low on stock.</p>
+        }
+      } @else {
+        <ng-container *ngTemplateOutlet="placeholder; context: { $implicit: lowStock() }" />
+      }
+    </section>
+  </div>
+</main>
