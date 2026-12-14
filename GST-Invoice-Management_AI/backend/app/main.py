@@ -5,6 +5,8 @@ from app.routers.health import router as health_router
 from app.routers.auth import router as auth_router
 from app.routers.customers import router as customer_router
 from app.routers.products import router as product_router
+from app.routers.invoices import router as invoice_router
+from app.routers.invoice_pdf import router as invoice_pdf_router
 
 
 app = FastAPI(
@@ -28,6 +30,8 @@ app.include_router(health_router)
 app.include_router(auth_router)
 app.include_router(customer_router)
 app.include_router(product_router)
+app.include_router(invoice_router)
+app.include_router(invoice_pdf_router)
 
 
 @app.get("/")

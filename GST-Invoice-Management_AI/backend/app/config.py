@@ -18,6 +18,10 @@ class Settings(BaseSettings):
     # Supplier configuration
     SUPPLIER_NAME: str = "Demo Enterprises"
     SUPPLIER_STATE_CODE: str = "19"
+    SUPPLIER_ADDRESS: str = ""
+    SUPPLIER_GSTIN: str = ""
+    SUPPLIER_PHONE: str = ""
+    SUPPLIER_EMAIL: str = ""
 
     # JWT configuration
     JWT_SECRET: str
