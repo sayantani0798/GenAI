@@ -17,7 +17,10 @@ from app.routers.gst import router as gst_router
 app = FastAPI(
     title="GST Invoice Management AI",
     description="AI-powered GST Invoice Management System",
-    version="1.0.0"
+    version="1.0.0",
+    docs_url="/docs",
+    redoc_url="/redoc",
+    openapi_url="/openapi.json"
 )
 
 
