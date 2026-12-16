@@ -1,4 +1,4 @@
-from fastapi import Depends, HTTPException, status
+from fastapi import Depends, HTTPException
 
 from fastapi.security import (
     HTTPBearer,
@@ -6,11 +6,15 @@ from fastapi.security import (
 )
 
 from sqlalchemy.orm import Session
+
 from jwt.exceptions import InvalidTokenError
 
 from app.database import get_db
+
 from app.models.user import User
+
 from app.helpers.security import decode_access_token
+
 from app.repositories.user_repository import (
     UserRepository
 )
@@ -27,12 +31,13 @@ def get_current_user(
 ):
 
     unauthorized = HTTPException(
-        status_code=status.HTTP_401_UNAUTHORIZED,
+        status_code=401,
         detail="Invalid or expired access token",
         headers={"WWW-Authenticate": "Bearer"}
     )
 
     if credentials is None:
+
         raise unauthorized
 
     try:
@@ -47,17 +52,16 @@ def get_current_user(
 
         raise unauthorized
 
-    repository = UserRepository(db)
-
-    user = repository.get_by_id(user_id)
+    user = UserRepository(db).get_by_id(user_id)
 
     if user is None:
+
         raise unauthorized
 
     if not user.is_active:
 
         raise HTTPException(
-            status_code=status.HTTP_403_FORBIDDEN,
+            status_code=403,
             detail="User account is inactive"
         )
 
@@ -71,7 +75,7 @@ def require_admin(
     if current_user.role != "Admin":
 
         raise HTTPException(
-            status_code=status.HTTP_403_FORBIDDEN,
+            status_code=403,
             detail="Admin access required"
         )
 

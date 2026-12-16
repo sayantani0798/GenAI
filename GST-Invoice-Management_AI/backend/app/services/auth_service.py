@@ -1,16 +1,17 @@
-from fastapi import HTTPException, status
+from fastapi import HTTPException
+
 from sqlalchemy.orm import Session
 from sqlalchemy.exc import IntegrityError
 
 from app.models.user import User
 
-from app.repositories.user_repository import (
-    UserRepository
-)
-
 from app.schemas.auth import (
     RegisterRequest,
     LoginRequest
+)
+
+from app.repositories.user_repository import (
+    UserRepository
 )
 
 from app.helpers.security import (
@@ -25,6 +26,7 @@ class AuthService:
     def __init__(self, db: Session):
 
         self.db = db
+
         self.repository = UserRepository(db)
 
     def register(self, request: RegisterRequest):
@@ -38,7 +40,7 @@ class AuthService:
         if existing_user:
 
             raise HTTPException(
-                status_code=status.HTTP_409_CONFLICT,
+                status_code=409,
                 detail="Email already registered"
             )
 
@@ -55,7 +57,9 @@ class AuthService:
         try:
 
             self.repository.create(user)
+
             self.db.commit()
+
             self.db.refresh(user)
 
             return user
@@ -65,7 +69,7 @@ class AuthService:
             self.db.rollback()
 
             raise HTTPException(
-                status_code=status.HTTP_409_CONFLICT,
+                status_code=409,
                 detail="Unable to register user"
             )
 
@@ -81,19 +85,20 @@ class AuthService:
         ):
 
             raise HTTPException(
-                status_code=status.HTTP_401_UNAUTHORIZED,
-                detail="Invalid email or password",
-                headers={"WWW-Authenticate": "Bearer"}
+                status_code=401,
+                detail="Invalid email or password"
             )
 
         if not user.is_active:
 
             raise HTTPException(
-                status_code=status.HTTP_403_FORBIDDEN,
+                status_code=403,
                 detail="User account is inactive"
             )
 
-        token = create_access_token(user.user_id)
+        token = create_access_token(
+            user.user_id
+        )
 
         return {
             "access_token": token,

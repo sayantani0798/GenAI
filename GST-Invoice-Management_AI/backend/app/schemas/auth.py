@@ -24,6 +24,7 @@ class RegisterRequest(BaseModel):
 class LoginRequest(BaseModel):
 
     email: EmailStr = Field(max_length=256)
+
     password: str = Field(
         min_length=1,
         max_length=128

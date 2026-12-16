@@ -1,0 +1,39 @@
+<div class="dashboard">
+
+  <header>
+
+    <h2>GST Invoice AI</h2>
+
+    <button (click)="logout()">
+      Logout
+    </button>
+
+  </header>
+
+  <main>
+
+    <h1>Dashboard</h1>
+
+    @if (user(); as profile) {
+
+      <h2>Welcome, {{ profile.full_name }}</h2>
+
+      <p>Email: {{ profile.email }}</p>
+
+      <p>Role: {{ profile.role }}</p>
+
+      <p>You have successfully logged in.</p>
+
+    } @else if (errorMessage()) {
+
+      <p role="alert">{{ errorMessage() }}</p>
+
+    } @else {
+
+      <p>Loading profile...</p>
+
+    }
+
+  </main>
+
+</div>

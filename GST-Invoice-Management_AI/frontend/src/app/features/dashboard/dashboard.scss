@@ -1,0 +1,27 @@
+.dashboard {
+  min-height: 100vh;
+  background: #f1f5f9;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #16365c;
+  color: white;
+  padding: 16px 30px;
+}
+
+main {
+  padding: 30px;
+  color: #1e293b;
+}
+
+button {
+  background: #ffffff;
+  color: #16365c;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+}

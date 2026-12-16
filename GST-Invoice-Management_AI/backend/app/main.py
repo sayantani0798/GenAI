@@ -11,6 +11,7 @@ from app.routers.invoices import router as invoice_router
 from app.routers.invoice_pdf import router as invoice_pdf_router
 from app.routers.dashboard import router as dashboard_router
 from app.routers.gst import router as gst_router
+from app.routers.auth import router as auth_router
 
 
 # FastAPI application
@@ -40,6 +41,7 @@ app.include_router(gst_router)
 app.include_router(invoice_router)
 app.include_router(invoice_pdf_router)
 app.include_router(dashboard_router)
+app.include_router(auth_router)
 
 
 @app.get("/")

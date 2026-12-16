@@ -1,7 +1,9 @@
-from fastapi import APIRouter, Depends, status
+from fastapi import APIRouter, Depends
+
 from sqlalchemy.orm import Session
 
 from app.database import get_db
+
 from app.models.user import User
 
 from app.schemas.auth import (
@@ -28,16 +30,14 @@ router = APIRouter(
 @router.post(
     "/register",
     response_model=UserResponse,
-    status_code=status.HTTP_201_CREATED
+    status_code=201
 )
 def register(
     request: RegisterRequest,
     db: Session = Depends(get_db)
 ):
 
-    service = AuthService(db)
-
-    return service.register(request)
+    return AuthService(db).register(request)
 
 
 @router.post(
@@ -49,9 +49,7 @@ def login(
     db: Session = Depends(get_db)
 ):
 
-    service = AuthService(db)
-
-    return service.login(request)
+    return AuthService(db).login(request)
 
 
 @router.get(
@@ -66,12 +64,11 @@ def profile(
 
 
 @router.get("/admin")
-def admin_dashboard(
+def admin_access(
     current_user: User = Depends(require_admin)
 ):
 
     return {
-        "message": "Welcome to Admin Dashboard",
-        "user": current_user.full_name,
-        "role": current_user.role
+        "message": "Admin access granted",
+        "user": current_user.full_name
     }

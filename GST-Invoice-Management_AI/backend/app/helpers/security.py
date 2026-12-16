@@ -1,6 +1,7 @@
 from datetime import datetime, timedelta, timezone
 
 import jwt
+
 from pwdlib import PasswordHash
 
 from app.config import settings
@@ -10,6 +11,7 @@ password_hash = PasswordHash.recommended()
 
 
 def hash_password(password: str) -> str:
+
     return password_hash.hash(password)
 
 
@@ -45,11 +47,13 @@ def create_access_token(user_id: int) -> str:
     )
 
 
-def decode_access_token(token: str) -> dict:
+def decode_access_token(token: str):
 
     return jwt.decode(
         token,
         settings.JWT_SECRET,
         algorithms=[settings.JWT_ALGORITHM],
-        options={"require": ["sub", "exp", "iat"]}
+        options={
+            "require": ["sub", "iat", "exp"]
+        }
     )
