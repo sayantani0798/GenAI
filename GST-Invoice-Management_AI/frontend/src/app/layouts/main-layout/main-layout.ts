@@ -1,9 +1,27 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
+import { RouterOutlet } from '@angular/router';
+
+import { Sidebar } from '../sidebar/sidebar';
+import { Navbar } from '../navbar/navbar';
 
 @Component({
   selector: 'app-main-layout',
-  imports: [],
+  standalone: true,
+  imports: [
+    RouterOutlet,
+    Sidebar,
+    Navbar
+  ],
   templateUrl: './main-layout.html',
-  styleUrl: './main-layout.scss',
+  styleUrl: './main-layout.scss'
 })
-export class MainLayout {}
+export class MainLayout {
+
+  sidebarOpen = signal(true);
+
+  toggleSidebar(): void {
+    this.sidebarOpen.update(value => !value);
+  }
+  
+
+}

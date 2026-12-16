@@ -1,39 +1,301 @@
 <div class="dashboard">
 
-  <header>
+  <div class="page-header">
 
-    <h2>GST Invoice AI</h2>
+    <div>
+      <h1>Dashboard</h1>
+      <p>Overview of your business performance</p>
+    </div>
 
-    <button (click)="logout()">
-      Logout
+    <button
+      class="refresh-button"
+      (click)="loadDashboard()"
+      [disabled]="loading()">
+
+      Refresh
+
     </button>
 
-  </header>
+  </div>
 
-  <main>
+  @if (loading()) {
 
-    <h1>Dashboard</h1>
+    <div class="loading">
+      Loading dashboard...
+    </div>
 
-    @if (user(); as profile) {
+  }
 
-      <h2>Welcome, {{ profile.full_name }}</h2>
+  @if (errorMessage()) {
 
-      <p>Email: {{ profile.email }}</p>
+    <div class="error-message">
+      {{ errorMessage() }}
+    </div>
 
-      <p>Role: {{ profile.role }}</p>
+  }
 
-      <p>You have successfully logged in.</p>
+  @if (summary(); as data) {
 
-    } @else if (errorMessage()) {
+    <div class="summary-grid">
 
-      <p role="alert">{{ errorMessage() }}</p>
+      <div class="summary-card blue">
+        <p>Total Sales</p>
+        <h2>{{ data.total_sales | currency:'INR' }}</h2>
+      </div>
 
-    } @else {
+      <div class="summary-card purple">
+        <p>Total Invoices</p>
+        <h2>{{ data.total_invoices }}</h2>
+      </div>
 
-      <p>Loading profile...</p>
+      <div class="summary-card green">
+        <p>Total Customers</p>
+        <h2>{{ data.total_customers }}</h2>
+      </div>
 
-    }
+      <div class="summary-card cyan">
+        <p>Total Products</p>
+        <h2>{{ data.total_products }}</h2>
+      </div>
 
-  </main>
+      <div class="summary-card orange">
+        <p>Total GST</p>
+        <h2>{{ data.total_gst | currency:'INR' }}</h2>
+      </div>
+
+      <div class="summary-card red">
+        <p>Low Stock Products</p>
+        <h2>{{ data.low_stock_products }}</h2>
+      </div>
+</div>
+
+      <div class="charts-grid">
+
+        <app-monthly-sales-chart
+          [sales]="monthlySales()">
+        </app-monthly-sales-chart>
+
+        <app-payment-status-chart
+          [payments]="paymentStatus()">
+        </app-payment-status-chart>
+
+      </div>
+
+    <div class="section-grid">
+
+      <div class="panel">
+
+        <h2>Payment Status</h2>
+
+        @for (payment of paymentStatus();
+              track payment.payment_status) {
+
+          <div class="data-row">
+
+            <span>{{ payment.payment_status }}</span>
+
+            <strong>
+              {{ payment.total_amount | currency:'INR' }}
+            </strong>
+
+          </div>
+
+        }
+
+      </div>
+
+      <div class="panel">
+
+        <h2>GST Summary</h2>
+
+        @if (gstSummary(); as gst) {
+
+          <div class="data-row">
+            <span>Taxable Amount</span>
+            <strong>
+              {{ gst.taxable_amount | currency:'INR' }}
+            </strong>
+          </div>
+
+          <div class="data-row">
+            <span>CGST</span>
+            <strong>
+              {{ gst.cgst_amount | currency:'INR' }}
+            </strong>
+          </div>
+
+          <div class="data-row">
+            <span>SGST</span>
+            <strong>
+              {{ gst.sgst_amount | currency:'INR' }}
+            </strong>
+          </div>
+
+          <div class="data-row">
+            <span>IGST</span>
+            <strong>
+              {{ gst.igst_amount | currency:'INR' }}
+            </strong>
+          </div>
+
+          <div class="data-row">
+            <span>Total GST</span>
+            <strong>
+              {{ gst.total_gst | currency:'INR' }}
+            </strong>
+          </div>
+
+        }
+
+      </div>
+
+    </div>
+
+    <div class="panel">
+
+      <h2>Recent Invoices</h2>
+
+      <div class="table-wrapper">
+
+        <table>
+
+          <thead>
+            <tr>
+              <th>Invoice Number</th>
+              <th>Customer</th>
+              <th>Date</th>
+              <th>Amount</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            @for (invoice of recentInvoices();
+                  track invoice.invoice_id) {
+
+              <tr>
+
+                <td>{{ invoice.invoice_number }}</td>
+
+                <td>{{ invoice.customer_name }}</td>
+
+                <td>
+                  {{ invoice.invoice_date | date:'dd MMM yyyy' }}
+                </td>
+
+                <td>
+                  {{ invoice.grand_total | currency:'INR' }}
+                </td>
+
+                <td>
+
+                  <span
+                    class="status"
+                    [class.paid]="invoice.payment_status === 'Paid'"
+                    [class.pending]="invoice.payment_status === 'Pending'"
+                    [class.partial]="invoice.payment_status === 'Partially Paid'">
+
+                    {{ invoice.payment_status }}
+
+                  </span>
+
+                </td>
+
+              </tr>
+
+            } @empty {
+
+              <tr>
+                <td colspan="5" class="empty">
+                  No invoices available.
+                </td>
+              </tr>
+
+            }
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </div>
+
+    <div class="section-grid">
+
+      <div class="panel">
+
+        <h2>Top Selling Products</h2>
+
+        @for (product of topProducts();
+              track product.product_id) {
+
+          <div class="data-row">
+            <span>{{ product.product_name }}</span>
+            <strong>{{ product.total_quantity }} sold</strong>
+          </div>
+
+        } @empty {
+
+          <p>No product sales available.</p>
+
+        }
+
+      </div>
+
+      <div class="panel">
+
+        <h2>Top Customers</h2>
+
+        @for (customer of topCustomers();
+              track customer.customer_id) {
+
+          <div class="data-row">
+
+            <span>{{ customer.customer_name }}</span>
+
+            <strong>
+              {{ customer.total_sales | currency:'INR' }}
+            </strong>
+
+          </div>
+
+        } @empty {
+
+          <p>No customer sales available.</p>
+
+        }
+
+      </div>
+
+    </div>
+
+    <div class="panel">
+
+      <h2>Low Stock Alerts</h2>
+
+      @for (product of lowStock();
+            track product.product_id) {
+
+        <div class="data-row">
+
+          <span>{{ product.product_name }}</span>
+
+          <strong class="stock-warning">
+            {{ product.stock_quantity }} remaining
+          </strong>
+
+        </div>
+
+      } @empty {
+
+        <p>No low stock products.</p>
+
+      }
+
+    </div>
+
+  }
 
 </div>

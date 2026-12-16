@@ -1,0 +1,388 @@
+<div class="customers-page">
+
+  <div class="page-header">
+
+    <div>
+      <h1>Customers</h1>
+      <p>Manage your business customers</p>
+    </div>
+
+    @if (isAdmin()) {
+
+      <button
+        type="button"
+        class="primary-button"
+        [disabled]="saving()"
+        (click)="openAddForm()">
+
+        + Add Customer
+
+      </button>
+
+    }
+
+  </div>
+
+  @if (successMessage()) {
+
+    <div class="success-message" role="status">
+      {{ successMessage() }}
+    </div>
+
+  }
+
+  @if (errorMessage()) {
+
+    <div class="error-message" role="alert">
+      {{ errorMessage() }}
+    </div>
+
+  }
+
+  @if (showForm()) {
+
+    <div class="form-panel">
+
+      <h2>
+        {{ editingId() !== null
+          ? 'Edit Customer'
+          : 'Add Customer' }}
+      </h2>
+
+      <form
+        [formGroup]="customerForm"
+        (ngSubmit)="saveCustomer()">
+
+        <div class="form-grid">
+
+          <div class="form-group">
+
+            <label for="customer_name">
+              Customer Name *
+            </label>
+
+            <input
+              id="customer_name"
+              formControlName="customer_name"
+              placeholder="Enter customer name"
+            />
+
+            @if (
+              customerForm.controls.customer_name.touched &&
+              customerForm.controls.customer_name.invalid
+            ) {
+
+              <small class="validation-error">
+                Enter a valid customer name.
+              </small>
+
+            }
+
+          </div>
+
+          <div class="form-group">
+
+            <label for="email">Email</label>
+
+            <input
+              id="email"
+              type="email"
+              formControlName="email"
+              placeholder="Enter email address"
+            />
+
+            @if (
+              customerForm.controls.email.touched &&
+              customerForm.controls.email.invalid
+            ) {
+
+              <small class="validation-error">
+                Enter a valid email address.
+              </small>
+
+            }
+
+          </div>
+
+          <div class="form-group">
+
+            <label for="phone">Phone Number</label>
+
+            <input
+              id="phone"
+              type="tel"
+              formControlName="phone"
+              placeholder="Enter phone number"
+            />
+
+          </div>
+
+          <div class="form-group">
+
+            <label for="gstin">GSTIN</label>
+
+            <input
+              id="gstin"
+              formControlName="gstin"
+              maxlength="15"
+              placeholder="Enter GSTIN (optional)"
+              class="uppercase"
+            />
+
+            @if (
+              customerForm.controls.gstin.touched &&
+              customerForm.controls.gstin.invalid
+            ) {
+
+              <small class="validation-error">
+                Enter a valid 15-character GSTIN.
+              </small>
+
+            }
+
+          </div>
+
+          <div class="form-group">
+
+            <label for="state_code">State Code *</label>
+
+            <input
+              id="state_code"
+              formControlName="state_code"
+              maxlength="2"
+              inputmode="numeric"
+              placeholder="Example: 19"
+            />
+
+            @if (
+              customerForm.controls.state_code.touched &&
+              customerForm.controls.state_code.invalid
+            ) {
+
+              <small class="validation-error">
+                Enter a two-digit state code.
+              </small>
+
+            }
+
+          </div>
+
+          <div class="form-group full-width">
+
+            <label for="address">Address</label>
+
+            <textarea
+              id="address"
+              formControlName="address"
+              rows="3"
+              placeholder="Enter customer address">
+            </textarea>
+
+          </div>
+
+        </div>
+
+        <div class="form-actions">
+
+          <button
+            type="button"
+            class="secondary-button"
+            [disabled]="saving()"
+            (click)="closeForm()">
+
+            Cancel
+
+          </button>
+
+          <button
+            type="submit"
+            class="primary-button"
+            [disabled]="saving() || loading()">
+
+            {{ saving()
+              ? 'Saving...'
+              : 'Save Customer' }}
+
+          </button>
+
+        </div>
+
+      </form>
+
+    </div>
+
+  }
+
+  <div class="table-panel">
+
+    <div class="search-bar">
+
+      <input
+        #searchInput
+        type="search"
+        aria-label="Search customers"
+        placeholder="Search name, email, phone or GSTIN"
+        (keyup.enter)="search(searchInput.value)"
+      />
+
+      <button
+        type="button"
+        class="primary-button"
+        [disabled]="loading() || saving()"
+        (click)="search(searchInput.value)">
+
+        Search
+
+      </button>
+
+      <button
+        type="button"
+        class="secondary-button"
+        [disabled]="loading() || saving()"
+        (click)="searchInput.value = ''; search('')">
+
+        Clear
+
+      </button>
+
+    </div>
+
+    @if (loading()) {
+
+      <div class="empty-state">
+        Loading customers...
+      </div>
+
+    } @else {
+
+      <div class="table-wrapper">
+
+        <table>
+
+          <thead>
+
+            <tr>
+              <th>ID</th>
+              <th>Customer Name</th>
+              <th>Email</th>
+              <th>Phone</th>
+              <th>GSTIN</th>
+              <th>State</th>
+
+              @if (isAdmin()) {
+                <th>Actions</th>
+              }
+
+            </tr>
+
+          </thead>
+
+          <tbody>
+
+            @for (
+              customer of customers();
+              track customer.customer_id
+            ) {
+
+              <tr>
+
+                <td>{{ customer.customer_id }}</td>
+
+                <td>{{ customer.customer_name }}</td>
+
+                <td>{{ customer.email || '-' }}</td>
+
+                <td>{{ customer.phone || '-' }}</td>
+
+                <td>{{ customer.gstin || '-' }}</td>
+
+                <td>{{ customer.state_code }}</td>
+
+                @if (isAdmin()) {
+
+                  <td>
+
+                    <div class="action-buttons">
+
+                      <button
+                        type="button"
+                        class="edit-button"
+                        [disabled]="saving()"
+                        (click)="editCustomer(customer)">
+
+                        Edit
+
+                      </button>
+
+                      <button
+                        type="button"
+                        class="delete-button"
+                        [disabled]="saving()"
+                        (click)="deleteCustomer(customer)">
+
+                        Delete
+
+                      </button>
+
+                    </div>
+
+                  </td>
+
+                }
+
+              </tr>
+
+            } @empty {
+
+              <tr>
+
+                <td
+                  [attr.colspan]="isAdmin() ? 7 : 6"
+                  class="empty-state">
+
+                  No customers found.
+
+                </td>
+
+              </tr>
+
+            }
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    }
+
+    <div class="pagination">
+
+      <button
+        type="button"
+        class="secondary-button"
+        [disabled]="currentPage() === 1 || loading() || saving()"
+        (click)="previousPage()">
+
+        Previous
+
+      </button>
+
+      <span>Page {{ currentPage() }}</span>
+
+      <button
+        type="button"
+        class="secondary-button"
+        [disabled]="!hasNextPage() || loading() || saving()"
+        (click)="nextPage()">
+
+        Next
+
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+

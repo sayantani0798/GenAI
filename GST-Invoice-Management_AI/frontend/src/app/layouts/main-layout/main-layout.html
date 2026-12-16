@@ -1,1 +1,19 @@
-<p>main-layout works!</p>
+<div class="main-layout">
+
+  @if (sidebarOpen()) {
+    <app-sidebar></app-sidebar>
+  }
+
+  <div class="main-content">
+
+    <app-navbar
+      (menuToggle)="toggleSidebar()">
+    </app-navbar>
+
+    <main class="page-content">
+      <router-outlet></router-outlet>
+    </main>
+
+  </div>
+
+</div>

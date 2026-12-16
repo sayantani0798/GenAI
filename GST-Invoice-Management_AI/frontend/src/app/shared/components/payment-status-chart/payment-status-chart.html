@@ -1,0 +1,29 @@
+<div class="chart-card">
+
+  <h2>Payment Status</h2>
+
+  <p>Invoice distribution by payment status</p>
+
+  @if (totalInvoices() > 0) {
+
+    <div class="chart-container">
+
+      <canvas
+        #paymentCanvas
+        role="img"
+        aria-label="Invoice payment status chart">
+      </canvas>
+
+    </div>
+
+  } @else {
+
+    <div class="empty-state">
+
+      No invoice data available.
+
+    </div>
+
+  }
+
+</div>

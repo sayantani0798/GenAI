@@ -1,0 +1,379 @@
+<div class="invoice-page">
+
+  <div class="page-header">
+
+    <div>
+      <h1>Create Invoice</h1>
+      <p>Generate a new GST invoice</p>
+    </div>
+
+    <a
+      routerLink="/invoices"
+      class="secondary-button">
+
+      Invoice List
+
+    </a>
+
+  </div>
+
+  @if (errorMessage()) {
+
+    <div class="error-message" role="alert">
+      {{ errorMessage() }}
+    </div>
+
+  }
+
+  @if (loading()) {
+
+    <p>Loading customers and products...</p>
+
+  } @else {
+
+    <form [formGroup]="invoiceForm">
+
+      <div class="panel">
+
+        <h2>Customer Details</h2>
+
+        <div class="form-grid">
+
+          <div class="form-group">
+
+            <label for="customer">Select Customer *</label>
+
+            <select
+              id="customer"
+              formControlName="customer_id"
+              (change)="onCustomerChange()">
+
+              <option [ngValue]="0">
+                Select Customer
+              </option>
+
+              @for (
+                customer of customers();
+                track customer.customer_id
+              ) {
+
+                <option [ngValue]="customer.customer_id">
+
+                  {{ customer.customer_name }}
+
+                </option>
+
+              }
+
+            </select>
+
+          </div>
+
+          <div class="form-group">
+
+            <label for="state">
+              Place of Supply State Code *
+            </label>
+
+            <input
+              id="state"
+              formControlName="place_of_supply_state_code"
+              maxlength="2"
+              placeholder="Example: 19"
+            />
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="panel">
+
+        <div class="section-header">
+
+          <h2>Invoice Items</h2>
+
+          <button
+            type="button"
+            class="primary-button"
+            [disabled]="saving() || previewLoading()"
+            (click)="addItem()">
+
+            + Add Item
+
+          </button>
+
+        </div>
+
+        <div class="table-wrapper">
+
+          <table>
+
+            <thead>
+
+              <tr>
+                <th>Product</th>
+                <th>Available Stock</th>
+                <th>Quantity</th>
+                <th>Unit Price</th>
+                <th>GST</th>
+                <th>Action</th>
+              </tr>
+
+            </thead>
+
+            <tbody formArrayName="items">
+
+              @for (
+                item of items.controls;
+                track item;
+                let i = $index
+              ) {
+
+                <tr [formGroupName]="i">
+
+                  <td>
+
+                    <select formControlName="product_id">
+
+                      <option [ngValue]="0">
+                        Select Product
+                      </option>
+
+                      @for (
+                        product of products();
+                        track product.product_id
+                      ) {
+
+                        <option
+                          [ngValue]="product.product_id"
+                          [disabled]="product.stock_quantity === 0">
+
+                          {{ product.product_name }}
+
+                        </option>
+
+                      }
+
+                    </select>
+
+                  </td>
+
+                  <td>
+
+                    {{
+                      getProduct(
+                        item.controls.product_id.value
+                      )?.stock_quantity ?? 0
+                    }}
+
+                  </td>
+
+                  <td>
+
+                    <input
+                      type="number"
+                      min="1"
+                      step="1"
+                      formControlName="quantity"
+                      class="quantity-input"
+                    />
+
+                  </td>
+
+                  <td>
+
+                    {{
+                      (
+                        getProduct(
+                          item.controls.product_id.value
+                        )?.price ?? 0
+                      ) | currency:'INR'
+                    }}
+
+                  </td>
+
+                  <td>
+
+                    {{
+                      getProduct(
+                        item.controls.product_id.value
+                      )?.gst_percentage ?? 0
+                    }}%
+
+                  </td>
+
+                  <td>
+
+                    <button
+                      type="button"
+                      class="delete-button"
+                      [disabled]="
+                        items.length === 1 ||
+                        saving() ||
+                        previewLoading()
+                      "
+                      (click)="removeItem(i)">
+
+                      Remove
+
+                    </button>
+
+                  </td>
+
+                </tr>
+
+              }
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+      </div>
+
+      <div class="form-actions">
+
+        <button
+          type="button"
+          class="secondary-button"
+          [disabled]="previewLoading() || saving()"
+          (click)="previewInvoice()">
+
+          {{ previewLoading()
+            ? 'Calculating...'
+            : 'Preview Invoice' }}
+
+        </button>
+
+        <button
+          type="button"
+          class="primary-button"
+          [disabled]="
+            !previewData() ||
+            saving() ||
+            previewLoading()
+          "
+          (click)="generateInvoice()">
+
+          {{ saving()
+            ? 'Generating...'
+            : 'Generate Invoice' }}
+
+        </button>
+
+      </div>
+
+    </form>
+
+    @if (previewData(); as invoice) {
+
+      <div class="panel preview-panel">
+
+        <h2>Invoice Preview</h2>
+
+        <div class="table-wrapper">
+
+          <table>
+
+            <thead>
+
+              <tr>
+                <th>Product</th>
+                <th>Quantity</th>
+                <th>Taxable Amount</th>
+                <th>GST</th>
+                <th>Total</th>
+              </tr>
+
+            </thead>
+
+            <tbody>
+
+              @for (
+                item of invoice.items;
+                track item.product_id
+              ) {
+
+                <tr>
+
+                  <td>{{ item.product_name }}</td>
+                  <td>{{ item.quantity }}</td>
+
+                  <td>
+                    {{ item.taxable_amount | currency:'INR' }}
+                  </td>
+
+                  <td>
+                    {{ item.total_gst | currency:'INR' }}
+                  </td>
+
+                  <td>
+                    {{ item.line_total | currency:'INR' }}
+                  </td>
+
+                </tr>
+
+              }
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+        <div class="invoice-summary">
+
+          <div class="summary-row">
+            <span>Taxable Amount</span>
+            <strong>
+              {{ invoice.taxable_amount | currency:'INR' }}
+            </strong>
+          </div>
+
+          <div class="summary-row">
+            <span>CGST</span>
+            <strong>
+              {{ invoice.cgst_amount | currency:'INR' }}
+            </strong>
+          </div>
+
+          <div class="summary-row">
+            <span>SGST</span>
+            <strong>
+              {{ invoice.sgst_amount | currency:'INR' }}
+            </strong>
+          </div>
+
+          <div class="summary-row">
+            <span>IGST</span>
+            <strong>
+              {{ invoice.igst_amount | currency:'INR' }}
+            </strong>
+          </div>
+
+          <div class="summary-row">
+            <span>Total GST</span>
+            <strong>
+              {{ invoice.total_gst | currency:'INR' }}
+            </strong>
+          </div>
+
+          <div class="summary-row grand-total">
+            <span>Grand Total</span>
+            <strong>
+              {{ invoice.grand_total | currency:'INR' }}
+            </strong>
+          </div>
+
+        </div>
+
+      </div>
+
+    }
+
+  }
+
+</div>

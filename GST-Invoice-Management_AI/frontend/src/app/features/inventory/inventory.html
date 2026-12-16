@@ -1,0 +1,223 @@
+<div class="inventory-page">
+
+  <div class="page-header">
+
+    <div>
+      <h1>Inventory Management</h1>
+      <p>Monitor product stock and availability</p>
+    </div>
+
+    <button
+      type="button"
+      class="primary-button"
+      [disabled]="loading()"
+      (click)="loadInventory()">
+
+      {{ loading() ? 'Loading...' : 'Refresh' }}
+
+    </button>
+
+  </div>
+
+  @if (errorMessage()) {
+
+    <div class="error-message" role="alert">
+      {{ errorMessage() }}
+    </div>
+
+  }
+
+  @if (loading()) {
+
+    <div class="empty-state">
+      Loading inventory...
+    </div>
+
+  } @else if (!errorMessage()) {
+
+    <div class="summary-grid">
+
+      <div class="summary-card blue">
+        <p>Total Products</p>
+        <h2>{{ totalProducts() }}</h2>
+      </div>
+
+      <div class="summary-card green">
+        <p>Total Stock Units</p>
+        <h2>{{ totalStock() }}</h2>
+      </div>
+
+      <div class="summary-card orange">
+        <p>Low Stock Products</p>
+        <h2>{{ lowStockCount() }}</h2>
+      </div>
+
+      <div class="summary-card red">
+        <p>Out of Stock</p>
+        <h2>{{ outOfStockCount() }}</h2>
+      </div>
+
+      <div class="summary-card purple">
+        <p>Stock Value at Selling Price</p>
+
+        <h2>
+          {{ inventoryValue() | currency:'INR' }}
+        </h2>
+
+      </div>
+
+    </div>
+
+    <div class="table-panel">
+
+      <div class="filter-bar">
+
+        <input
+          #searchInput
+          type="search"
+          aria-label="Search inventory"
+          placeholder="Search product or HSN code"
+          (input)="searchKeyword.set(searchInput.value)"
+        />
+
+        <button
+          type="button"
+          class="filter-button"
+          [class.active]="stockFilter() === 'all'"
+          (click)="setFilter('all')">
+
+          All Products
+
+        </button>
+
+        <button
+          type="button"
+          class="filter-button"
+          [class.active]="stockFilter() === 'in-stock'"
+          (click)="setFilter('in-stock')">
+
+          In Stock
+
+        </button>
+
+        <button
+          type="button"
+          class="filter-button"
+          [class.active]="stockFilter() === 'low-stock'"
+          (click)="setFilter('low-stock')">
+
+          Low Stock
+
+        </button>
+
+        <button
+          type="button"
+          class="filter-button"
+          [class.active]="stockFilter() === 'out-of-stock'"
+          (click)="setFilter('out-of-stock')">
+
+          Out of Stock
+
+        </button>
+
+      </div>
+
+      <div class="table-wrapper">
+
+        <table>
+
+          <thead>
+
+            <tr>
+              <th>Product ID</th>
+              <th>Product Name</th>
+              <th>HSN Code</th>
+              <th>Unit Price</th>
+              <th>Stock Quantity</th>
+              <th>Stock Value</th>
+              <th>Status</th>
+            </tr>
+
+          </thead>
+
+          <tbody>
+
+            @for (
+              product of filteredProducts();
+              track product.product_id
+            ) {
+
+              <tr>
+
+                <td>{{ product.product_id }}</td>
+
+                <td>{{ product.product_name }}</td>
+
+                <td>{{ product.hsn_code || '-' }}</td>
+
+                <td>
+                  {{ product.price | currency:'INR' }}
+                </td>
+
+                <td>{{ product.stock_quantity }}</td>
+
+                <td>
+                  {{
+                    (+product.price * product.stock_quantity)
+                    | currency:'INR'
+                  }}
+                </td>
+
+                <td>
+
+                  <span
+                    class="stock-status"
+                    [class.out-of-stock]="
+                      product.stock_quantity === 0
+                    "
+                    [class.low-stock]="
+                      product.stock_quantity > 0 &&
+                      product.stock_quantity <= lowStockThreshold
+                    "
+                    [class.in-stock]="
+                      product.stock_quantity > lowStockThreshold
+                    ">
+
+                    {{ getStockStatus(product.stock_quantity) }}
+
+                  </span>
+
+                </td>
+
+              </tr>
+
+            } @empty {
+
+              <tr>
+
+                <td colspan="7" class="empty-state">
+                  No products found.
+                </td>
+
+              </tr>
+
+            }
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+      <div class="table-footer">
+
+        Showing {{ filteredProducts().length }}
+        of {{ totalProducts() }} products
+
+      </div>
+
+    </div>
+
+  }
+
+</div>

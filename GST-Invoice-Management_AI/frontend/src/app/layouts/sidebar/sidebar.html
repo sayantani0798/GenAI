@@ -1,1 +1,52 @@
-<p>sidebar works!</p>
+<aside class="sidebar">
+
+  <div class="brand">
+
+    <div class="logo">GST</div>
+
+    <div>
+      <h2>GST Invoice AI</h2>
+      <small>Management System</small>
+    </div>
+
+  </div>
+
+  <div class="menu-heading">
+    MAIN MENU
+  </div>
+
+  <nav class="navigation">
+
+    @for (item of menuItems; track item.route) {
+
+      <a
+        [routerLink]="item.route"
+        routerLinkActive="active"
+        class="nav-link">
+
+        <span class="menu-icon">
+          {{ item.icon }}
+        </span>
+
+        <span>{{ item.label }}</span>
+
+      </a>
+
+    }
+
+  </nav>
+
+  <div class="sidebar-footer">
+
+    <button
+      type="button"
+      class="logout-button"
+      (click)="logout()">
+
+      Logout
+
+    </button>
+
+  </div>
+
+</aside>
