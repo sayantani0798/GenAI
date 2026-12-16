@@ -57,6 +57,7 @@
               <th>GST</th>
               <th>Grand Total</th>
               <th>Payment Status</th>
+              <th>Action</th>
             </tr>
 
           </thead>
@@ -90,7 +91,33 @@
                   {{ invoice.grand_total | currency:'INR' }}
                 </td>
 
-                <td>{{ invoice.payment_status }}</td>
+                <td>
+
+                  <span
+                    class="payment-badge"
+                    [class.paid]="invoice.payment_status === 'Paid'"
+                    [class.pending]="invoice.payment_status === 'Pending'"
+                    [class.partial]="
+                      invoice.payment_status === 'Partially Paid'
+                    ">
+
+                    {{ invoice.payment_status }}
+
+                  </span>
+
+                </td>
+
+                <td>
+
+                  <a
+                    [routerLink]="['/invoices', invoice.invoice_id]"
+                    class="view-button">
+
+                    View Details
+
+                  </a>
+
+                </td>
 
               </tr>
 

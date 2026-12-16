@@ -1,0 +1,366 @@
+<div class="invoice-details-page">
+
+  <div class="page-header">
+
+    <div>
+      <h1>Invoice Details</h1>
+      <p>View invoice and payment information</p>
+    </div>
+
+    <div class="header-actions">
+
+      <a
+        routerLink="/invoices"
+        class="secondary-button">
+
+        Back to Invoices
+
+      </a>
+
+      <button
+        type="button"
+        class="primary-button"
+        [disabled]="
+          !invoice() ||
+          downloading() ||
+          updating()
+        "
+        (click)="downloadPdf()">
+
+        {{
+          downloading()
+            ? 'Downloading...'
+            : 'Download PDF'
+        }}
+
+      </button>
+
+    </div>
+
+  </div>
+
+  @if (errorMessage()) {
+
+    <div class="error-message" role="alert">
+      {{ errorMessage() }}
+    </div>
+
+  }
+
+  @if (successMessage()) {
+
+    <div class="success-message">
+      {{ successMessage() }}
+    </div>
+
+  }
+
+  @if (loading()) {
+
+    <div class="panel">
+      Loading invoice details...
+    </div>
+
+  } @else if (invoice(); as data) {
+
+    <div class="invoice-document">
+
+      <div class="invoice-header">
+
+        <div>
+
+          <h1>GST INVOICE</h1>
+
+          <h3>{{ data.invoice_number }}</h3>
+
+          <p>
+            Invoice Date:
+            {{ data.invoice_date | date:'dd MMM yyyy' }}
+          </p>
+
+        </div>
+
+        <span
+          class="payment-badge"
+          [class.paid]="data.payment_status === 'Paid'"
+          [class.pending]="data.payment_status === 'Pending'"
+          [class.partial]="
+            data.payment_status === 'Partially Paid'
+          ">
+
+          {{ data.payment_status }}
+
+        </span>
+
+      </div>
+
+      <div class="details-grid">
+
+        <div class="details-box">
+
+          <h3>Bill To</h3>
+
+          @if (customer(); as client) {
+
+            <h4>{{ client.customer_name }}</h4>
+
+            <p>{{ client.address || '-' }}</p>
+
+            <p>Email: {{ client.email || '-' }}</p>
+
+            <p>Phone: {{ client.phone || '-' }}</p>
+
+            <p>GSTIN: {{ client.gstin || '-' }}</p>
+
+            <p>State Code: {{ client.state_code }}</p>
+
+          } @else {
+
+            <p>Customer ID: {{ data.customer_id }}</p>
+
+            @if (customerWarning()) {
+
+              <p>{{ customerWarning() }}</p>
+
+            }
+
+          }
+
+        </div>
+
+        <div class="details-box">
+
+          <h3>Invoice Information</h3>
+
+          <p>
+            Invoice Number:
+            {{ data.invoice_number }}
+          </p>
+
+          <p>
+            Supplier State:
+            {{ data.supplier_state_code }}
+          </p>
+
+          <p>
+            Place of Supply:
+            {{ data.place_of_supply_state_code }}
+          </p>
+
+          <p>
+            Transaction Type:
+
+            {{
+              data.supplier_state_code ===
+              data.place_of_supply_state_code
+
+                ? 'Intra-State'
+                : 'Inter-State'
+            }}
+
+          </p>
+
+        </div>
+
+      </div>
+
+      <h2>Invoice Items</h2>
+
+      <div class="table-wrapper">
+
+        <table>
+
+          <thead>
+
+            <tr>
+              <th>Sl. No.</th>
+              <th>Product</th>
+              <th>HSN</th>
+              <th>Qty</th>
+              <th>Unit Price</th>
+              <th>GST %</th>
+              <th>Taxable</th>
+              <th>GST Amount</th>
+              <th>Total</th>
+            </tr>
+
+          </thead>
+
+          <tbody>
+
+            @for (
+              item of data.items;
+              track item.product_id;
+              let i = $index
+            ) {
+
+              <tr>
+
+                <td>{{ i + 1 }}</td>
+
+                <td>{{ item.product_name }}</td>
+
+                <td>{{ item.hsn_code || '-' }}</td>
+
+                <td>{{ item.quantity }}</td>
+
+                <td>
+                  {{ item.unit_price | currency:'INR' }}
+                </td>
+
+                <td>{{ item.gst_percentage }}%</td>
+
+                <td>
+                  {{ item.taxable_amount | currency:'INR' }}
+                </td>
+
+                <td>
+                  {{ item.total_gst | currency:'INR' }}
+                </td>
+
+                <td>
+                  {{ item.line_total | currency:'INR' }}
+                </td>
+
+              </tr>
+
+            }
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+      <div class="invoice-summary">
+
+        <div class="summary-row">
+
+          <span>Taxable Amount</span>
+
+          <strong>
+            {{ data.taxable_amount | currency:'INR' }}
+          </strong>
+
+        </div>
+
+        <div class="summary-row">
+
+          <span>CGST</span>
+
+          <strong>
+            {{ data.cgst_amount | currency:'INR' }}
+          </strong>
+
+        </div>
+
+        <div class="summary-row">
+
+          <span>SGST</span>
+
+          <strong>
+            {{ data.sgst_amount | currency:'INR' }}
+          </strong>
+
+        </div>
+
+        <div class="summary-row">
+
+          <span>IGST</span>
+
+          <strong>
+            {{ data.igst_amount | currency:'INR' }}
+          </strong>
+
+        </div>
+
+        <div class="summary-row">
+
+          <span>Total GST</span>
+
+          <strong>
+            {{ data.total_gst | currency:'INR' }}
+          </strong>
+
+        </div>
+
+        <div class="summary-row grand-total">
+
+          <span>Grand Total</span>
+
+          <strong>
+            {{ data.grand_total | currency:'INR' }}
+          </strong>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    @if (isAdmin()) {
+
+      <div class="panel">
+
+        <h2>Payment Status Management</h2>
+
+        <p class="muted">
+          Update the payment status of this invoice.
+        </p>
+
+        <div class="payment-form">
+
+          <div class="form-group">
+
+            <label for="paymentStatus">
+              Payment Status
+            </label>
+
+            <select
+              id="paymentStatus"
+              [ngModel]="selectedStatus()"
+              (ngModelChange)="selectedStatus.set($event)"
+              [disabled]="updating() || downloading()">
+
+              @for (
+                status of paymentStatuses;
+                track status
+              ) {
+
+                <option [ngValue]="status">
+                  {{ status }}
+                </option>
+
+              }
+
+            </select>
+
+          </div>
+
+          <button
+            type="button"
+            class="primary-button"
+            [disabled]="
+              updating() ||
+              downloading() ||
+              selectedStatus() === data.payment_status
+            "
+            (click)="updatePaymentStatus()">
+
+            {{
+              updating()
+                ? 'Updating...'
+                : 'Update Payment Status'
+            }}
+
+          </button>
+
+        </div>
+
+      </div>
+
+    }
+
+  }
+
+</div>

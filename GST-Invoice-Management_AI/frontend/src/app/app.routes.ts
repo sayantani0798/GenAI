@@ -19,6 +19,8 @@ import { AiAssistant } from './features/ai-assistant/ai-assistant';
 
 import { CreateInvoice } from './features/invoices/create-invoice/create-invoice';
 
+import { InvoiceDetails } from './features/invoices/invoice-details/invoice-details';
+
 // Authentication Guard
 import { authGuard } from './core/guards/auth.guard';
 
@@ -76,6 +78,10 @@ export const routes: Routes = [
       {
         path: 'invoices/create',
         component: CreateInvoice
+      },
+      {
+        path: 'invoices/:id',
+        component: InvoiceDetails
       },
 
       {
