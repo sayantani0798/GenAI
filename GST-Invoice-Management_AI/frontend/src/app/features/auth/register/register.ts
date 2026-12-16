@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+﻿import { Component, inject, signal } from '@angular/core';
 
 import {
   FormBuilder,
@@ -7,7 +7,6 @@ import {
 } from '@angular/forms';
 
 import { Router, RouterLink } from '@angular/router';
-
 import { finalize } from 'rxjs';
 
 import { AuthService } from '../../../core/services/auth.service';
