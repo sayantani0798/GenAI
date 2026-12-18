@@ -1,4 +1,8 @@
-﻿import { Component, inject, signal } from '@angular/core';
+﻿import {
+  Component,
+  inject,
+  signal
+} from '@angular/core';
 
 import {
   FormBuilder,
@@ -6,10 +10,16 @@ import {
   Validators
 } from '@angular/forms';
 
-import { Router, RouterLink } from '@angular/router';
+import {
+  Router,
+  RouterLink
+} from '@angular/router';
+
 import { finalize } from 'rxjs';
 
-import { AuthService } from '../../../core/services/auth.service';
+import {
+  AuthService
+} from '../../../core/services/auth.service';
 
 @Component({
   selector: 'app-register',
@@ -29,6 +39,9 @@ export class Register {
 
   loading = signal(false);
   errorMessage = signal('');
+
+  showPassword = signal(false);
+  showConfirmPassword = signal(false);
 
   registerForm = this.fb.nonNullable.group({
 
@@ -66,6 +79,18 @@ export class Register {
 
   });
 
+  togglePassword(): void {
+
+    this.showPassword.update(value => !value);
+
+  }
+
+  toggleConfirmPassword(): void {
+
+    this.showConfirmPassword.update(value => !value);
+
+  }
+
   onSubmit(): void {
 
     if (this.loading()) {
@@ -75,27 +100,46 @@ export class Register {
     this.errorMessage.set('');
 
     if (this.registerForm.invalid) {
+
       this.registerForm.markAllAsTouched();
+
+      this.errorMessage.set(
+        'Please complete all fields correctly.'
+      );
+
       return;
+
     }
 
     const form = this.registerForm.getRawValue();
 
     if (form.password !== form.confirm_password) {
-      this.errorMessage.set('Passwords do not match.');
+
+      this.errorMessage.set(
+        'Passwords do not match.'
+      );
+
       return;
+
+    }
+
+    if (form.full_name.trim().length < 2) {
+
+      this.errorMessage.set(
+        'Please enter a valid full name.'
+      );
+
+      return;
+
     }
 
     const request = {
+
       full_name: form.full_name.trim(),
       email: form.email.trim(),
       password: form.password
-    };
 
-    if (request.full_name.length < 2) {
-      this.errorMessage.set('Please enter a valid full name.');
-      return;
-    }
+    };
 
     this.loading.set(true);
 
@@ -106,10 +150,12 @@ export class Register {
       .subscribe({
 
         next: () => {
+
           this.router.navigate(['/login']);
+
         },
 
-        error: (error) => {
+        error: error => {
 
           const detail = error.error?.detail;
 

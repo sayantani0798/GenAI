@@ -3,7 +3,6 @@ import { Routes } from '@angular/router';
 // Authentication
 import { Login } from './features/auth/login/login';
 import { Register } from './features/auth/register/register';
-import { Inventory } from './features/inventory/inventory';
 
 // Layout
 import { MainLayout } from './layouts/main-layout/main-layout';
@@ -12,14 +11,13 @@ import { MainLayout } from './layouts/main-layout/main-layout';
 import { Dashboard } from './features/dashboard/dashboard';
 import { Customers } from './features/customers/customers';
 import { Products } from './features/products/products';
+import { Inventory } from './features/inventory/inventory';
 import { Invoices } from './features/invoices/invoices';
+import { CreateInvoice } from './features/invoices/create-invoice/create-invoice';
+import { InvoiceDetails } from './features/invoices/invoice-details/invoice-details';
 import { GstCalculator } from './features/gst-calculator/gst-calculator';
 import { Reports } from './features/reports/reports';
 import { AiAssistant } from './features/ai-assistant/ai-assistant';
-
-import { CreateInvoice } from './features/invoices/create-invoice/create-invoice';
-
-import { InvoiceDetails } from './features/invoices/invoice-details/invoice-details';
 
 // Authentication Guard
 import { authGuard } from './core/guards/auth.guard';
@@ -39,7 +37,6 @@ export const routes: Routes = [
   {
     path: '',
     component: MainLayout,
-
     canActivate: [authGuard],
     canActivateChild: [authGuard],
 
@@ -75,10 +72,12 @@ export const routes: Routes = [
         path: 'invoices',
         component: Invoices
       },
+
       {
         path: 'invoices/create',
         component: CreateInvoice
       },
+
       {
         path: 'invoices/:id',
         component: InvoiceDetails

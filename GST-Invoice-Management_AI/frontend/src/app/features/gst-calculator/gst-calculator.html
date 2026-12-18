@@ -1,1 +1,362 @@
-<p>gst-calculator works!</p>
+<div class="gst-page">
+
+  <div class="page-header">
+
+    <h1>GST Calculator</h1>
+
+    <p>
+      Calculate CGST, SGST and IGST for your transactions.
+    </p>
+
+  </div>
+
+  @if (errorMessage()) {
+
+    <div class="error-message" role="alert">
+      {{ errorMessage() }}
+    </div>
+
+  }
+
+  <div class="calculator-grid">
+
+    <div class="panel">
+
+      <h2>Calculation Details</h2>
+
+      <form
+        [formGroup]="gstForm"
+        (ngSubmit)="calculate()">
+
+        <div class="form-group">
+
+          <label for="unitPrice">
+            Unit Price (₹) *
+          </label>
+
+          <input
+            id="unitPrice"
+            type="number"
+            min="0"
+            step="0.01"
+            formControlName="unit_price"
+            placeholder="Enter unit price"
+          />
+
+          @if (
+            gstForm.controls.unit_price.touched &&
+            gstForm.controls.unit_price.invalid
+          ) {
+
+            <small class="validation-error">
+              Enter a valid price with up to two decimal places.
+            </small>
+
+          }
+
+        </div>
+
+        <div class="form-group">
+
+          <label for="quantity">Quantity *</label>
+
+          <input
+            id="quantity"
+            type="number"
+            min="1"
+            step="1"
+            formControlName="quantity"
+          />
+
+          @if (
+            gstForm.controls.quantity.touched &&
+            gstForm.controls.quantity.invalid
+          ) {
+
+            <small class="validation-error">
+              Enter a valid positive whole number.
+            </small>
+
+          }
+
+        </div>
+
+        <div class="form-group">
+
+          <label for="gstRate">
+            GST Percentage *
+          </label>
+
+          <div class="rate-buttons">
+
+            @for (rate of gstRates; track rate) {
+
+              <button
+                type="button"
+                class="rate-button"
+                [class.active]="
+                  gstForm.controls.gst_percentage.value === rate
+                "
+                [disabled]="loading()"
+                (click)="selectGstRate(rate)">
+
+                {{ rate }}%
+
+              </button>
+
+            }
+
+          </div>
+
+          <input
+            id="gstRate"
+            type="number"
+            min="0"
+            max="100"
+            step="0.01"
+            formControlName="gst_percentage"
+            placeholder="Enter custom GST rate"
+          />
+
+          <small class="muted">
+            Select the applicable GST rate for your product.
+          </small>
+
+        </div>
+
+        <div class="form-group">
+
+          <label for="state">
+            Place of Supply *
+          </label>
+
+          <select
+            id="state"
+            formControlName="place_of_supply_state_code">
+
+            @for (state of states; track state.code) {
+
+              <option [value]="state.code">
+
+                {{ state.code }} - {{ state.name }}
+
+              </option>
+
+            }
+
+          </select>
+
+        </div>
+
+        <p class="muted">
+
+          Supplier state is determined by the
+          backend configuration.
+
+        </p>
+
+        <div class="form-actions">
+
+          <button
+            type="button"
+            class="secondary-button"
+            [disabled]="loading()"
+            (click)="reset()">
+
+            Reset
+
+          </button>
+
+          <button
+            type="submit"
+            class="primary-button"
+            [disabled]="loading()">
+
+            {{
+              loading()
+                ? 'Calculating...'
+                : 'Calculate GST'
+            }}
+
+          </button>
+
+        </div>
+
+      </form>
+
+    </div>
+
+    <div class="panel">
+
+      <h2>Calculation Result</h2>
+
+      @if (loading()) {
+
+        <div class="empty-state">
+          Calculating GST...
+        </div>
+
+      } @else if (result(); as data) {
+
+        <div
+          class="transaction-badge"
+          [class.inter-state]="
+            data.transaction_type === 'Inter-State'
+          ">
+
+          {{ data.transaction_type }} Transaction
+
+        </div>
+
+        <div class="state-information">
+
+          <p>
+
+            <strong>Supplier:</strong>
+
+            {{ getStateName(data.supplier_state_code) }}
+
+          </p>
+
+          <p>
+
+            <strong>Place of Supply:</strong>
+
+            {{
+              getStateName(
+                data.place_of_supply_state_code
+              )
+            }}
+
+          </p>
+
+        </div>
+
+        <div class="summary-row">
+
+          <span>Unit Price</span>
+
+          <strong>
+            {{ data.unit_price | currency:'INR' }}
+          </strong>
+
+        </div>
+
+        <div class="summary-row">
+
+          <span>Quantity</span>
+
+          <strong>{{ data.quantity }}</strong>
+
+        </div>
+
+        <div class="summary-row">
+
+          <span>Taxable Amount</span>
+
+          <strong>
+            {{ data.taxable_amount | currency:'INR' }}
+          </strong>
+
+        </div>
+
+        <div class="summary-row">
+
+          <span>
+            CGST ({{ data.cgst_percentage }}%)
+          </span>
+
+          <strong>
+            {{ data.cgst_amount | currency:'INR' }}
+          </strong>
+
+        </div>
+
+        <div class="summary-row">
+
+          <span>
+            SGST ({{ data.sgst_percentage }}%)
+          </span>
+
+          <strong>
+            {{ data.sgst_amount | currency:'INR' }}
+          </strong>
+
+        </div>
+
+        <div class="summary-row">
+
+          <span>
+            IGST ({{ data.igst_percentage }}%)
+          </span>
+
+          <strong>
+            {{ data.igst_amount | currency:'INR' }}
+          </strong>
+
+        </div>
+
+        <div class="summary-row">
+
+          <span>Total GST</span>
+
+          <strong>
+            {{ data.total_gst | currency:'INR' }}
+          </strong>
+
+        </div>
+
+        <div class="grand-total">
+
+          <span>Grand Total</span>
+
+          <h2>
+            {{ data.grand_total | currency:'INR' }}
+          </h2>
+
+        </div>
+
+      } @else {
+
+        <div class="empty-state">
+
+          <div class="calculator-icon">₹</div>
+
+          <h3>No calculation yet</h3>
+
+          <p>
+            Enter transaction details and click Calculate GST.
+          </p>
+
+        </div>
+
+      }
+
+    </div>
+
+  </div>
+
+  <div class="information-panel">
+
+    <h3>How GST is calculated</h3>
+
+    <p>
+      <strong>Intra-State:</strong>
+      For ordinary domestic supplies within the same state,
+      GST is divided into CGST and SGST.
+    </p>
+
+    <p>
+      <strong>Inter-State:</strong>
+      For ordinary domestic supplies between different states,
+      IGST is applied.
+    </p>
+
+    <p>
+      This calculator does not generate invoices
+      or deduct inventory.
+    </p>
+
+  </div>
+
+</div>
