@@ -12,6 +12,7 @@ from app.routers.invoice_pdf import router as invoice_pdf_router
 from app.routers.dashboard import router as dashboard_router
 from app.routers.gst import router as gst_router
 from app.routers.auth import router as auth_router
+from app.routers import password_reset
 
 
 # FastAPI application
@@ -42,6 +43,7 @@ app.include_router(invoice_router)
 app.include_router(invoice_pdf_router)
 app.include_router(dashboard_router)
 app.include_router(auth_router)
+app.include_router(password_reset.router)
 
 
 @app.get("/")

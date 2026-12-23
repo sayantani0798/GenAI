@@ -1,9 +1,12 @@
 ﻿from sqlalchemy import (
     Column,
     Integer,
+    String,
     Unicode,
     Boolean,
     DateTime,
+    Index,
+    text,
     func
 )
 
@@ -17,7 +20,7 @@ class User(Base):
     user_id = Column(
         Integer,
         primary_key=True,
-        autoincrement=True
+        index=True
     )
 
     full_name = Column(
@@ -38,18 +41,42 @@ class User(Base):
 
     role = Column(
         Unicode(20),
-        nullable=False,
-        default="User"
+        default="User",
+        nullable=False
     )
 
     is_active = Column(
         Boolean,
-        nullable=False,
-        default=True
+        default=True,
+        nullable=False
     )
 
     created_at = Column(
         DateTime,
-        nullable=False,
-        server_default=func.sysutcdatetime()
+        server_default=func.sysutcdatetime(),
+        nullable=False
     )
+
+    # Forgot Password fields
+
+    reset_token_hash = Column(
+        String(64),
+        nullable=True
+    )
+
+    reset_token_expires_at = Column(
+        DateTime,
+        nullable=True
+    )
+
+
+# Filtered unique index for SQL Server
+
+Index(
+    "IX_Users_ResetTokenHash",
+    User.reset_token_hash,
+    unique=True,
+    mssql_where=text(
+        "reset_token_hash IS NOT NULL"
+    )
+)

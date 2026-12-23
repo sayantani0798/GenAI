@@ -23,6 +23,20 @@ class Settings(BaseSettings):
     SUPPLIER_PHONE: str = ""
     SUPPLIER_EMAIL: str = ""
 
+    SMTP_HOST: str = "smtp.gmail.com"
+
+    SMTP_PORT: int = 587
+
+    SMTP_USERNAME: str = ""
+
+    SMTP_PASSWORD: str = ""
+
+    SMTP_FROM_EMAIL: str = ""
+
+    FRONTEND_URL: str = "http://localhost:4200"
+
+    PASSWORD_RESET_EXPIRE_MINUTES: int = 15
+
     # JWT configuration
     JWT_SECRET: str
     JWT_ALGORITHM: str = "HS256"
