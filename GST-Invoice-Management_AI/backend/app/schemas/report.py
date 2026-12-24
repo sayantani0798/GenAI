@@ -22,3 +22,22 @@ class SalesReportResponse(BaseModel):
     paid_amount: Decimal
     pending_amount: Decimal
     partially_paid_amount: Decimal
+
+class CustomerReportResponse(BaseModel):
+
+    customer_id: int
+    customer_name: str
+    total_invoices: int
+    taxable_amount: Decimal
+    total_gst: Decimal
+    total_sales: Decimal
+
+
+class ProductReportResponse(BaseModel):
+
+    product_id: int
+    product_name: str
+    total_quantity: int
+    taxable_amount: Decimal
+    total_gst: Decimal
+    total_sales: Decimal

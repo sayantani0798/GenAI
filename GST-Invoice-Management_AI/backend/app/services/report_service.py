@@ -46,3 +46,67 @@ class ReportService:
             to_date=to_date,
             **dict(result)
         )
+
+    def validate_date_range(
+        self,
+        from_date: date,
+        to_date: date
+    ):
+
+        if from_date > to_date:
+
+            raise HTTPException(
+                status_code=400,
+                detail="From date cannot be after To date."
+            )
+
+        if to_date == date.max:
+
+            raise HTTPException(
+                status_code=400,
+                detail="Invalid end date."
+            )
+
+
+    def get_customer_report(
+        self,
+        from_date: date,
+        to_date: date
+    ):
+
+        self.validate_date_range(
+            from_date,
+            to_date
+        )
+
+        results = self.repository.get_customer_report(
+            from_date,
+            to_date
+        )
+
+        return [
+            CustomerReportResponse(**dict(row))
+            for row in results
+        ]
+
+
+    def get_product_report(
+        self,
+        from_date: date,
+        to_date: date
+    ):
+
+        self.validate_date_range(
+            from_date,
+            to_date
+        )
+
+        results = self.repository.get_product_report(
+            from_date,
+            to_date
+        )
+
+        return [
+            ProductReportResponse(**dict(row))
+            for row in results
+        ]

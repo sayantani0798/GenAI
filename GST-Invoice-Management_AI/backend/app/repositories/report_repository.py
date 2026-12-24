@@ -4,6 +4,8 @@ from sqlalchemy import select, func, case
 from sqlalchemy.orm import Session
 
 from app.models.invoice import Invoice
+from app.models.customer import Customer
+from app.models.invoice_item import InvoiceItem
 
 
 class ReportRepository:
@@ -103,3 +105,121 @@ class ReportRepository:
         return self.db.execute(
             statement
         ).mappings().one()
+
+    def get_customer_report(
+        self,
+        from_date: date,
+        to_date: date
+    ):
+
+        start = datetime.combine(
+            from_date, time.min
+        )
+
+        end = datetime.combine(
+            to_date + timedelta(days=1),
+            time.min
+        )
+
+        statement = (
+            select(
+                Customer.customer_id,
+                Customer.customer_name,
+
+                func.count(
+                    Invoice.invoice_id
+                ).label("total_invoices"),
+
+                func.sum(
+                    Invoice.taxable_amount
+                ).label("taxable_amount"),
+
+                func.sum(
+                    Invoice.total_gst
+                ).label("total_gst"),
+
+                func.sum(
+                    Invoice.grand_total
+                ).label("total_sales")
+            )
+            .select_from(Invoice)
+            .join(
+                Customer,
+                Customer.customer_id == Invoice.customer_id
+            )
+            .where(
+                Invoice.invoice_date >= start,
+                Invoice.invoice_date < end
+            )
+            .group_by(
+                Customer.customer_id,
+                Customer.customer_name
+            )
+            .order_by(
+                func.sum(Invoice.grand_total).desc(),
+                Customer.customer_id
+            )
+        )
+
+        return self.db.execute(
+            statement
+        ).mappings().all()
+
+    def get_product_report(
+        self,
+        from_date: date,
+        to_date: date
+    ):
+
+        start = datetime.combine(
+            from_date, time.min
+        )
+
+        end = datetime.combine(
+            to_date + timedelta(days=1),
+            time.min
+        )
+
+        statement = (
+            select(
+                InvoiceItem.product_id,
+                InvoiceItem.product_name,
+
+                func.sum(
+                    InvoiceItem.quantity
+                ).label("total_quantity"),
+
+                func.sum(
+                    InvoiceItem.taxable_amount
+                ).label("taxable_amount"),
+
+                func.sum(
+                    InvoiceItem.total_gst
+                ).label("total_gst"),
+
+                func.sum(
+                    InvoiceItem.line_total
+                ).label("total_sales")
+            )
+            .select_from(InvoiceItem)
+            .join(
+                Invoice,
+                Invoice.invoice_id == InvoiceItem.invoice_id
+            )
+            .where(
+                Invoice.invoice_date >= start,
+                Invoice.invoice_date < end
+            )
+            .group_by(
+                InvoiceItem.product_id,
+                InvoiceItem.product_name
+            )
+            .order_by(
+                func.sum(InvoiceItem.quantity).desc(),
+                InvoiceItem.product_id
+            )
+        )
+
+        return self.db.execute(
+            statement
+        ).mappings().all()

@@ -14,6 +14,8 @@ from app.routers.gst import router as gst_router
 from app.routers.auth import router as auth_router
 from app.routers import password_reset
 from app.routers.reports import router as reports_router
+from app.routers.ai_assistant import router as ai_router
+
 
 
 # FastAPI application
@@ -46,7 +48,7 @@ app.include_router(dashboard_router)
 app.include_router(auth_router)
 app.include_router(password_reset.router)
 app.include_router(reports_router)
-
+app.include_router(ai_router)
 
 @app.get("/")
 def root():

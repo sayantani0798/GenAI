@@ -1,0 +1,69 @@
+<div
+  class="floating-chat-window"
+  [hidden]="!isOpen()"
+  id="floating-ai-chat">
+
+  <div class="widget-toolbar">
+
+    <span>GST Invoice AI</span>
+
+    <button
+
+      type="button"
+
+      class="close-button"
+
+      aria-label="Close AI Assistant"
+
+      (click)="closeChat()">
+
+      ✕
+
+    </button>
+
+  </div>
+
+  <div class="widget-content">
+
+    <app-ai-chat
+
+      mode="general"
+
+      [compact]="true">
+
+    </app-ai-chat>
+
+  </div>
+
+</div>
+
+
+<button
+
+  type="button"
+
+  class="floating-ai-button"
+
+  [attr.aria-expanded]="isOpen()"
+
+  aria-controls="floating-ai-chat"
+
+  [attr.aria-label]="
+    isOpen()
+      ? 'Close AI Assistant'
+      : 'Open AI Assistant'
+  "
+
+  (click)="toggleChat()">
+
+  @if (isOpen()) {
+
+    ✕
+
+  } @else {
+
+    ✦
+
+  }
+
+</button>

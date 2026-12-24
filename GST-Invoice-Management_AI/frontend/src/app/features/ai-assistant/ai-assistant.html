@@ -1,2 +1,78 @@
-<h1>AI Business Assistant</h1>
-<p>Ask questions about your business, sales and invoices.</p>
+<div class="ai-assistant-page">
+
+  <div class="page-header">
+
+    <h1>AI Business Assistant</h1>
+
+    <p>
+      Your intelligent GST and business
+      management companion.
+    </p>
+
+  </div>
+
+
+  <div class="mode-panel">
+
+    <div class="mode-buttons">
+
+      <button
+
+        type="button"
+
+        [class.active]="activeMode() === 'general'"
+
+        (click)="setMode('general')">
+
+        ✦ General Assistant
+
+      </button>
+
+
+      <button
+
+        type="button"
+
+        [class.active]="activeMode() === 'business'"
+
+        (click)="setMode('business')">
+
+        ▥ Business Analyst
+
+      </button>
+
+    </div>
+
+
+    <div class="mode-description">
+
+      @if (activeMode() === 'general') {
+
+        General GST and business guidance.
+        No database access.
+
+      } @else {
+
+        Analyze your actual sales, invoices,
+        GST and inventory records.
+
+      }
+
+    </div>
+
+  </div>
+
+
+  @if (activeMode() === 'general') {
+
+    <app-ai-chat mode="general">
+    </app-ai-chat>
+
+  } @else {
+
+    <app-ai-chat mode="business">
+    </app-ai-chat>
+
+  }
+
+</div>

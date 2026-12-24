@@ -1,0 +1,229 @@
+<div
+  class="ai-chat"
+  [class.compact]="compact()">
+
+  <!-- Chat Header -->
+
+  <div class="chat-header">
+
+    <div class="assistant-info">
+
+      <div class="assistant-icon">
+        ✦
+      </div>
+
+      <div>
+
+        <h2>AI Business Assistant</h2>
+
+        <span class="online-status">
+
+          <span class="status-dot"></span>
+
+          @if (mode() === 'general') {
+
+            General Assistant
+
+          } @else {
+
+            Business Assistant
+
+          }
+
+        </span>
+
+      </div>
+
+    </div>
+
+    <button
+      type="button"
+      class="clear-chat"
+      [disabled]="loading()"
+      (click)="resetChat()">
+
+      New Chat
+
+    </button>
+
+  </div>
+
+
+  <!-- Messages -->
+
+  <div
+    class="chat-messages"
+    #chatContainer
+    role="log"
+    aria-live="polite">
+
+    @for (
+      message of messages();
+      track message.id
+    ) {
+
+      <div
+        class="message-row"
+        [class.user-row]="message.role === 'user'">
+
+        <div class="message-avatar">
+
+          {{ message.role === 'assistant' ? 'AI' : 'U' }}
+
+        </div>
+
+        <div class="message-content">
+
+          <div class="message-name">
+
+            {{
+              message.role === 'assistant'
+                ? 'AI Assistant'
+                : 'You'
+            }}
+
+          </div>
+
+          <div class="message-bubble">
+
+            {{ message.content }}
+
+          </div>
+
+          <div class="message-time">
+
+            {{ message.timestamp | date:'shortTime' }}
+
+          </div>
+
+        </div>
+
+      </div>
+
+    }
+
+
+    @if (loading()) {
+
+      <div class="message-row">
+
+        <div class="message-avatar">
+          AI
+        </div>
+
+        <div class="typing-indicator">
+
+          <span></span>
+          <span></span>
+          <span></span>
+
+        </div>
+
+      </div>
+
+    }
+
+  </div>
+
+
+  <!-- Suggested Questions -->
+
+  @if (messages().length === 1 && !loading()) {
+
+    <div class="suggestions">
+
+      <h4>Suggested Questions</h4>
+
+      <div class="suggestion-grid">
+
+        @for (
+          item of suggestedQuestions;
+          track item
+        ) {
+
+          <button
+            type="button"
+            (click)="sendMessage(item)">
+
+            {{ item }}
+
+          </button>
+
+        }
+
+      </div>
+
+    </div>
+
+  }
+
+
+  <!-- Error Message -->
+
+  @if (errorMessage()) {
+
+    <div class="error-message" role="alert">
+
+      {{ errorMessage() }}
+
+    </div>
+
+  }
+
+
+  <!-- Message Input -->
+
+  <div class="chat-footer">
+
+    <div class="input-container">
+
+      <textarea
+
+        [(ngModel)]="question"
+        (keydown)="handleEnter($event)"
+        placeholder="Ask me about GST or your business..."
+        aria-label="Your question"
+        rows="2"
+        maxlength="2000"
+        [disabled]="loading()">
+        <br />
+      </textarea>
+
+      <button
+
+        type="button"
+
+        class="send-button"
+
+        [disabled]="
+          loading() ||
+          question.trim().length < 2
+        "
+
+        (click)="sendMessage()">
+
+        {{ loading() ? 'Wait...' : 'Send ➤' }}
+
+      </button>
+
+    </div>
+
+    <div class="input-footer">
+
+      <span>
+
+        AI can make mistakes. Verify important information.
+
+      </span>
+
+      <span>
+
+        {{ question.length }}/2000
+
+      </span>
+
+    </div>
+
+  </div>
+
+</div>

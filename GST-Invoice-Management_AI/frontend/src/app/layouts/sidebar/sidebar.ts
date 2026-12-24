@@ -24,52 +24,47 @@ export class Sidebar {
   private router = inject(Router);
 
   menuItems = [
-    {
-      label: 'Dashboard',
-      route: '/dashboard',
-      icon: '▦'
-    },
-    {
-      label: 'Customers',
-      route: '/customers',
-      icon: '♙'
-    },
-    {
-      label: 'Products',
-      route: '/products',
-      icon: '▣'
-    },
-    {
-      label: 'Inventory',
-      route: '/inventory',
-      icon: '▧'
-    },
-    {
-      label: 'Invoices',
-      route: '/invoices',
-      icon: '▤'
-    },
-    {
-      label: 'GST Calculator',
-      route: '/gst-calculator',
-      icon: '₹'
-    },
-    {
-      label: 'Reports',
-      route: '/reports',
-      icon: '▥'
-    },
-    {
-      label: 'AI Assistant',
-      route: '/ai-assistant',
-      icon: '✦'
-    },
-    {
-      label: 'Products',
-      route: '/products',
-      icon: '▣'
-    }
-  ];
+  {
+    label: 'Dashboard',
+    route: '/dashboard',
+    icon: '▦'
+  },
+  {
+    label: 'Customers',
+    route: '/customers',
+    icon: '♙'
+  },
+  {
+    label: 'Products',
+    route: '/products',
+    icon: '▣'
+  },
+  {
+    label: 'Inventory',
+    route: '/inventory',
+    icon: '▧'
+  },
+  {
+    label: 'Invoices',
+    route: '/invoices',
+    icon: '▤'
+  },
+  {
+    label: 'GST Calculator',
+    route: '/gst-calculator',
+    icon: '₹'
+  },
+  {
+    label: 'Reports',
+    route: '/reports',
+    icon: '▥'
+  },
+  {
+    label: 'AI Assistant',
+    route: '/ai-assistant',
+    icon: '✦'
+  }
+];
 
   logout(): void {
     this.authService.logout();

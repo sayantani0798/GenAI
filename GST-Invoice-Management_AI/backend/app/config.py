@@ -48,5 +48,10 @@ class Settings(BaseSettings):
         extra="ignore"
     )
 
+    OPENAI_API_KEY: str = ""
+    OPENAI_MODEL: str = "gpt-6.2-sol"
+    OPENAI_TIMEOUT: int = 60
+    OPENAI_MAX_OUTPUT_TOKENS: int = 1500
+
 
 settings = Settings()
