@@ -84,37 +84,23 @@ export class AiChat {
   if (this.mode() === 'business') {
 
     return [
-
       'Analyze my monthly sales.',
-
       'Which products are selling the most?',
-
       'Which products need restocking?',
-
       'Show my monthly GST summary.',
-
       'What is my pending invoice value?',
-
       'How can I improve my business performance?'
-
     ];
 
   }
 
   return [
-
     'What is GST?',
-
     'Explain CGST, SGST and IGST.',
-
     'How do I calculate GST?',
-
     'What should a GST invoice contain?',
-
     'How can I improve inventory management?',
-
     'How can I manage pending invoices?'
-
   ];
 
 });

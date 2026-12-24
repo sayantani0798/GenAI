@@ -136,20 +136,36 @@
 
       <div class="suggestion-grid">
 
-        @for (
-          item of suggestedQuestions;
-          track item
-        ) {
+          <!-- Suggested Questions -->
 
-          <button
-            type="button"
-            (click)="sendMessage(item)">
+@if (messages().length === 1 && !loading()) {
 
-            {{ item }}
+  <div class="suggestions">
 
-          </button>
+    <h4>Suggested Questions</h4>
 
-        }
+    <div class="suggestion-grid">
+
+      @for (
+        item of suggestedQuestions();
+        track item
+      ) {
+
+        <button
+          type="button"
+          (click)="sendMessage(item)">
+
+          {{ item }}
+
+        </button>
+
+      }
+
+    </div>
+
+  </div>
+
+}
 
       </div>
 
